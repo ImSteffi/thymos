@@ -1,0 +1,12 @@
+@use "./tokens" as *;
+
+.app {
+  position: relative;
+  min-height: 100svh;
+  background: $paper;
+  color: $ink;
+}
+
+.main {
+  min-height: 100svh;
+}

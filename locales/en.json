@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "title": "Thymos — Software that ships",
+    "description": "Thymos is a senior product studio in Estonia building web, desktop, and mobile software end to end."
+  },
+  "brand": {
+    "name": "Thymos",
+    "email": "hello@thymos.ee"
+  },
+  "nav": {
+    "emailCopied": "Copied",
+    "copyEmail": "Copy {email}",
+    "emailCopiedAria": "Email copied",
+    "langLabel": "Language",
+    "langEn": "English",
+    "langEt": "Estonian"
+  },
+  "hero": {
+    "ariaLabel": "Hero",
+    "partnersLabel": "Trusted partners",
+    "partnersAria": "Trusted partners",
+    "titleBefore": "We solve your",
+    "titleHighlight": "software",
+    "titleAfter": "problems",
+    "cta": "Book a free call",
+    "fastTitle": "Fast service",
+    "fastLine1": "We deliver working software every week",
+    "fastLine2": "We reply within 1-4 hours. Always.",
+    "freeTitle": "Free",
+    "freeBody": "A scoping call, then a clear plan — no commitment.",
+    "buildsTitle": "we build"
+  },
+  "partners": {
+    "web_expert": "Web Expert",
+    "drillin": "Drillin",
+    "ryde_clothing": "Ryde Clothing",
+    "new_web_tec": "New Web Tec",
+    "limegrow": "Limegrow"
+  },
+  "builds": {
+    "websites": "Website",
+    "digital-identity-systems": "Digital Identity",
+    "next-generation-cloud-infrastructure": "Cloud Infrastructure",
+    "automation": "Automation & AI",
+    "mobile-desktop-applications": "Mobile/Desktop App",
+    "custom-software": "Other"
+  },
+  "inquiry": {
+    "eyebrow": "START WITH A FREE, 15-MINUTE CALL",
+    "title": "What's the problem you're trying to solve?",
+    "company": "Company name",
+    "email": "Work email",
+    "projectType": "Project type",
+    "projectSelect": "Select one",
+    "phone": "Phone",
+    "optional": "(optional)",
+    "message": "Describe the problem",
+    "submit": "Book my call →",
+    "sending": "Sending...",
+    "success": "Message sent",
+    "errors": {
+      "nameRequired": "Company name is required",
+      "nameTooLong": "Keep it under {max} characters",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Enter a valid email address",
+      "projectRequired": "Select a project type",
+      "messageRequired": "Describe the problem",
+      "messageTooLong": "Keep it under {max} characters",
+      "phoneInvalid": "Enter a valid phone number",
+      "sendFailed": "Failed to send message",
+      "serviceUnavailable": "Email service is not configured",
+      "invalidJson": "Invalid request",
+      "invalidName": "Invalid company name",
+      "invalidEmail": "Invalid email",
+      "invalidProject": "Invalid project type",
+      "invalidMessage": "Invalid message"
+    }
+  }
+}

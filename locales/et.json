@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "title": "Thymos — Tarkvara, mis jõuab kohale",
+    "description": "Thymos on Eesti tootestuudio, mis ehitab veebi-, töölaua- ja mobiilitarkvara otsast lõpuni."
+  },
+  "brand": {
+    "name": "Thymos",
+    "email": "hello@thymos.ee"
+  },
+  "nav": {
+    "emailCopied": "Kopeeritud",
+    "copyEmail": "Kopeeri {email}",
+    "emailCopiedAria": "E-post kopeeritud",
+    "langLabel": "Keel",
+    "langEn": "Inglise keel",
+    "langEt": "Eesti keel"
+  },
+  "hero": {
+    "ariaLabel": "Avaleht",
+    "partnersLabel": "Usaldusväärsed partnerid",
+    "partnersAria": "Usaldusväärsed partnerid",
+    "titleBefore": "Me lahendame teie",
+    "titleHighlight": "tarkvara",
+    "titleAfter": "probleemid",
+    "cta": "Broneeri tasuta kõne",
+    "fastTitle": "Kiire teenus",
+    "fastLine1": "Tarnime töötavat tarkvara iga nädal",
+    "fastLine2": "Vastame 1–4 tunni jooksul. Alati.",
+    "freeTitle": "Tasuta",
+    "freeBody": "Tasuta kõne. Selge plaan. Ilma kohustusteta.",
+    "buildsTitle": "me ehitame"
+  },
+  "partners": {
+    "web_expert": "Web Expert",
+    "drillin": "Drillin",
+    "ryde_clothing": "Ryde Clothing",
+    "new_web_tec": "New Web Tec",
+    "limegrow": "Limegrow"
+  },
+  "builds": {
+    "websites": "Veebileht",
+    "digital-identity-systems": "Digitaalne Identiteet",
+    "next-generation-cloud-infrastructure": "Pilveinfrastruktuur",
+    "automation": "Automatiseerimine & AI",
+    "mobile-desktop-applications": "Mobiili -/ Töölauarakendus",
+    "custom-software": "Muu"
+  },
+  "inquiry": {
+    "eyebrow": "ALUSTAME 15-MINUTILISE TASUTA KÕNEGA",
+    "title": "Milline probleem sul on?",
+    "company": "Ettevõtte nimi",
+    "email": "Töö e-post",
+    "projectType": "Projekti tüüp",
+    "projectSelect": "Vali üks",
+    "phone": "Telefon",
+    "optional": "(valikuline)",
+    "message": "Kirjelda probleemi",
+    "submit": "Broneeri kõne →",
+    "sending": "Saadan",
+    "success": "Sõnum saadetud",
+    "errors": {
+      "nameRequired": "Ettevõtte nimi on kohustuslik",
+      "nameTooLong": "Maksimaalselt {max} tähemärki",
+      "emailRequired": "E-post on kohustuslik",
+      "emailInvalid": "Sisesta kehtiv e-posti aadress",
+      "projectRequired": "Vali projekti tüüp",
+      "messageRequired": "Kirjelda probleemi",
+      "messageTooLong": "Maksimaalselt {max} tähemärki",
+      "phoneInvalid": "Sisesta kehtiv telefoninumber",
+      "sendFailed": "Sõnumi saatmine ebaõnnestus",
+      "serviceUnavailable": "E-posti teenus pole seadistatud",
+      "invalidJson": "Vigane päring",
+      "invalidName": "Vigane ettevõtte nimi",
+      "invalidEmail": "Vigane e-post",
+      "invalidProject": "Vigane projekti tüüp",
+      "invalidMessage": "Vigane sõnum"
+    }
+  }
+}
