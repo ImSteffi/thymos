@@ -7,10 +7,21 @@
   border-top: 1px solid $sand;
 }
 
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 .frame {
   width: 100%;
-  max-width: 50rem;
-  margin: 0 auto;
   aspect-ratio: 8 / 5;
   overflow: hidden;
   border: 1px solid $sand;
