@@ -1,17 +1,11 @@
+import SplatStage, { type Splat } from "@/components/SplatStage";
+
 import styles from "./index.module.scss";
 
-const SPLATS = [
-  {
-    id: "viewer-5f41cc74",
-    src: "/ss/s?id=5f41cc74",
-    title: "3D splat 5f41cc74",
-  },
-  {
-    id: "viewer-9a091936",
-    src: "/ss/s?id=9a091936",
-    title: "3D splat 9a091936",
-  },
-] as const;
+const SPLATS: Splat[] = [
+  { id: "5f41cc74", src: "/ss/s?id=5f41cc74", titleKey: "viewer.splatA" },
+  { id: "9a091936", src: "/ss/s?id=9a091936", titleKey: "viewer.splatB" },
+];
 
 export default function Viewer() {
   return (
@@ -22,16 +16,7 @@ export default function Viewer() {
     >
       <div className={styles.grid}>
         {SPLATS.map((splat) => (
-          <div key={splat.id} className={styles.frame}>
-            <iframe
-              id={splat.id}
-              className={styles.iframe}
-              title={splat.title}
-              allow="fullscreen; xr-spatial-tracking"
-              src={splat.src}
-              loading="lazy"
-            />
-          </div>
+          <SplatStage key={splat.id} splat={splat} />
         ))}
       </div>
     </section>

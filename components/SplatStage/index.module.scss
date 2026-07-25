@@ -1,0 +1,186 @@
+.cell {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0b1012;
+  aspect-ratio: 16 / 11;
+
+  @media (min-width: 880px) {
+    aspect-ratio: auto;
+    min-height: 32rem;
+  }
+}
+
+/* Fills the browser viewport without leaving the page, which iOS allows too. */
+.cellFull {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 14rem;
+  border: 0;
+  background: #0b1012;
+}
+
+.shield {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f2f8f8;
+  font: inherit;
+  cursor: pointer;
+}
+
+.shieldHint {
+  padding: 0.55rem 1rem;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 999px;
+  background: rgb(10 15 16 / 55%);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0;
+  backdrop-filter: blur(4px);
+  transition: opacity 150ms ease-out;
+
+  .shield:hover &,
+  .shield:focus-visible & {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.releaseHint {
+  position: absolute;
+  top: 0.75rem;
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgb(10 15 16 / 55%);
+  color: #f2f8f8;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+}
+
+.pad {
+  position: absolute;
+  bottom: max(0.6rem, env(safe-area-inset-bottom));
+  z-index: 3;
+  width: 4.5rem;
+  pointer-events: none;
+}
+
+.padMove {
+  left: max(0.7rem, env(safe-area-inset-left));
+}
+
+.padLook {
+  right: max(0.7rem, env(safe-area-inset-right));
+}
+
+.padLabel {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: rgb(255 255 255 / 92%);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 65%);
+  user-select: none;
+}
+
+.padBase {
+  position: relative;
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 1.5px solid rgb(255 255 255 / 45%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgb(255 255 255 / 16%),
+    rgb(0 0 0 / 30%) 70%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 8%),
+    0 4px 12px rgb(0 0 0 / 35%);
+  touch-action: none;
+  pointer-events: auto;
+}
+
+.padKnob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 1.5px solid rgb(255 255 255 / 55%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgb(255 255 255 / 55%),
+    rgb(230 230 230 / 22%) 55%,
+    rgb(0 0 0 / 35%)
+  );
+  box-shadow: 0 2px 8px rgb(0 0 0 / 40%);
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.fullscreen {
+  position: absolute;
+  left: 50%;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  z-index: 4;
+  transform: translateX(-50%);
+  appearance: none;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 999px;
+  background: rgb(10 15 16 / 55%);
+  color: #f2f8f8;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 150ms ease-out;
+
+  &:hover {
+    background: rgb(10 15 16 / 78%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
