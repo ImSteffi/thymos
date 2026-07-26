@@ -3,8 +3,8 @@ import SplatStage, { type Splat } from "@/components/SplatStage";
 import styles from "./index.module.scss";
 
 const SPLATS: Splat[] = [
-  { id: "9a091936", src: "/ss/s?id=9a091936", titleKey: "viewer.splatA" },
-  { id: "5f41cc74", src: "/ss/s?id=5f41cc74", titleKey: "viewer.splatB" },
+  { id: "283a2ab0", src: "/ss/s?id=283a2ab0", titleKey: "viewer.splatA" },
+  { id: "f7c03652", src: "/ss/s?id=f7c03652", titleKey: "viewer.splatB" },
 ];
 
 export default function Viewer() {
