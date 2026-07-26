@@ -27,13 +27,6 @@ export const metadata: Metadata = {
   description: locusMeta.metaDescription,
 };
 
-/**
- * THESIS: Photos cannot carry a home; two live scans do, side by side.
- * OWN-WORLD: Mist ground, rounded panels, one petrol accent; Nunito + Manrope.
- * STORY: Read the promise, walk both rooms with the sticks, then request a scan.
- * FIRST VIEWPORT: Wordmark rail, headline over the scans, sticks on each frame.
- * FORM: Soft panels (Taste dials 6/4/3); route /locus, reachable by URL only.
- */
 export default function LocusPage() {
   return (
     <div className={`${styles.root} ${display.variable} ${body.variable}`}>

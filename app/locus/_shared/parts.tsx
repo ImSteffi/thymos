@@ -12,7 +12,6 @@ export const SPLATS = [
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
 
-/** Class names each variant stylesheet must expose for the shared parts. */
 export type PartStyles = Partial<Record<string, string>>;
 
 export function LangToggle({
@@ -50,21 +49,26 @@ export function LangToggle({
   );
 }
 
-/**
- * One contact behavior shared by every variant; only class names differ.
- * Opens the visitor's mail client because Locus has no inbox endpoint yet.
- */
+const CONTACT_EMAIL = "hello@thymos.ee";
+
 export function ContactForm({ styles }: { styles: PartStyles }) {
   const { t } = useLocale();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
+  const [copied, setCopied] = useState(false);
   const [errors, setErrors] = useState<{
     name?: string;
     email?: string;
-    message?: string;
   }>({});
   const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
+
+  async function copyContactEmail() {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch {}
+  }
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -75,17 +79,14 @@ export function ContactForm({ styles }: { styles: PartStyles }) {
       email: EMAIL_RE.test(email.trim())
         ? undefined
         : t("locus.contactErrorEmail"),
-      message: message.trim() ? undefined : t("locus.contactErrorMessage"),
     };
     setErrors(next);
-    if (next.name || next.email || next.message) return;
+    if (next.name || next.email) return;
 
     setStatus("sending");
     const subject = encodeURIComponent(`Locus scan request: ${name.trim()}`);
-    const body = encodeURIComponent(
-      `${message.trim()}\n\n${name.trim()}\n${email.trim()}`,
-    );
-    window.location.href = `mailto:hello@thymos.ee?subject=${subject}&body=${body}`;
+    const body = encodeURIComponent(`${name.trim()}\n${email.trim()}`);
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
     window.setTimeout(() => setStatus("success"), 400);
   }
 
@@ -127,27 +128,27 @@ export function ContactForm({ styles }: { styles: PartStyles }) {
         ) : null}
       </div>
 
-      <div className={styles.field}>
-        <label htmlFor="locus-message">{t("locus.contactMessage")}</label>
-        <textarea
-          id="locus-message"
-          name="message"
-          rows={4}
-          value={message}
-          onChange={(event) => setMessage(event.target.value)}
-        />
-        {errors.message ? (
-          <span className={styles.fieldError}>{errors.message}</span>
-        ) : null}
+      <div className={styles.formActions}>
+        <button
+          type="submit"
+          className={styles.submit}
+          disabled={status !== "idle"}
+        >
+          {label}
+        </button>
+        <button
+          type="button"
+          className={styles.mailLink}
+          onClick={copyContactEmail}
+          aria-label={
+            copied
+              ? t("locus.contactEmailCopiedAria")
+              : t("locus.contactCopyEmail")
+          }
+        >
+          {copied ? t("locus.contactEmailCopied") : CONTACT_EMAIL}
+        </button>
       </div>
-
-      <button
-        type="submit"
-        className={styles.submit}
-        disabled={status !== "idle"}
-      >
-        {label}
-      </button>
     </form>
   );
 }

@@ -21,12 +21,8 @@ export type Splat = {
 
 const TOUCH_QUERY = "(hover: none) and (pointer: coarse)";
 const DEADZONE = 0.08;
-/**
- * Sticks reach their ceiling early so both feel immediate. Look runs past 1
- * because the viewer treats the right stick as a slow trim otherwise.
- */
 const MOVE_CEILING = 1;
-const LOOK_CEILING = 4;
+const LOOK_CEILING = 7.5;
 
 type Vector = { x: number; y: number };
 
@@ -42,18 +38,25 @@ function shapeStick(raw: Vector, ceiling: number): Vector {
 export default function SplatStage({
   splat,
   eager = false,
+  onReadyChange,
 }: {
   splat: Splat;
   eager?: boolean;
+  onReadyChange?: (ready: boolean) => void;
 }) {
   const { t } = useLocale();
   const frameRef = useRef<HTMLIFrameElement>(null);
   const move = useRef<Vector>({ x: 0, y: 0 });
   const look = useRef<Vector>({ x: 0, y: 0 });
+  const onReadyChangeRef = useRef(onReadyChange);
+  onReadyChangeRef.current = onReadyChange;
 
   const [isTouch, setIsTouch] = useState(false);
+  const [isReady, setIsReady] = useState(false);
   const [isActive, setIsActive] = useState(false);
   const [isFull, setIsFull] = useState(false);
+  const isActiveRef = useRef(false);
+  const ignoreLeaveUntil = useRef(0);
 
   useEffect(() => {
     const query = window.matchMedia(TOUCH_QUERY);
@@ -63,6 +66,43 @@ export default function SplatStage({
     return () => query.removeEventListener("change", sync);
   }, []);
 
+  useEffect(() => {
+    setIsReady(false);
+    setIsActive(false);
+    setIsFull(false);
+    isActiveRef.current = false;
+  }, [splat.src]);
+
+  useEffect(() => {
+    onReadyChangeRef.current?.(isReady);
+  }, [isReady]);
+
+  useEffect(() => {
+    return () => onReadyChangeRef.current?.(false);
+  }, []);
+
+  useEffect(() => {
+    const stillLoading = () => {
+      try {
+        const text = frameRef.current?.contentDocument?.body?.innerText ?? "";
+        return /\b\d{1,3}\s*%/.test(text);
+      } catch {
+        return false;
+      }
+    };
+
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return;
+      if (event.source !== frameRef.current?.contentWindow) return;
+      if (event.data?.type !== "thymos-ready") return;
+      if (stillLoading()) return;
+      setIsReady(true);
+    };
+
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
+
   const sendInput = useCallback((enabled: boolean) => {
     frameRef.current?.contentWindow?.postMessage(
       { type: "thymos-input", enabled },
@@ -70,13 +110,40 @@ export default function SplatStage({
     );
   }, []);
 
-  /** Touch drives the viewer through the sticks; a pointer drives it directly. */
+  const setDesktopActive = useCallback(
+    (next: boolean) => {
+      isActiveRef.current = next;
+      setIsActive(next);
+      if (!next) sendInput(false);
+    },
+    [sendInput],
+  );
+
+  const focusFrame = useCallback(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+    requestAnimationFrame(() => {
+      frame.focus();
+      try {
+        frame.contentWindow?.focus();
+      } catch {}
+    });
+  }, []);
+
   useEffect(() => {
     sendInput(!isTouch && isActive);
   }, [isActive, isTouch, sendInput]);
 
+  const activateDesktop = useCallback(() => {
+    if (!isReady || isTouch || isActiveRef.current) return;
+    ignoreLeaveUntil.current = performance.now() + 400;
+    setDesktopActive(true);
+    sendInput(true);
+    focusFrame();
+  }, [focusFrame, isReady, isTouch, sendInput, setDesktopActive]);
+
   useEffect(() => {
-    if (!isTouch) return;
+    if (!isTouch || !isReady) return;
 
     let frame = 0;
     let lastSent = "";
@@ -100,9 +167,8 @@ export default function SplatStage({
 
     frame = window.requestAnimationFrame(pump);
     return () => window.cancelAnimationFrame(frame);
-  }, [isTouch]);
+  }, [isReady, isTouch]);
 
-  /** Fullscreen stays inside the browser viewport, which iOS also allows. */
   useEffect(() => {
     if (!isFull) return;
 
@@ -118,20 +184,28 @@ export default function SplatStage({
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      if (isActive) setIsActive(false);
+      if (isActiveRef.current) setDesktopActive(false);
       else setIsFull(false);
     };
 
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [isActive, isFull]);
+  }, [isActive, isFull, setDesktopActive]);
 
   const cellClass = [styles.cell, isFull ? styles.cellFull : ""]
     .filter(Boolean)
     .join(" ");
 
+  const showControls = isReady;
+
   return (
-    <div className={cellClass} onMouseLeave={() => setIsActive(false)}>
+    <div
+      className={cellClass}
+      onMouseLeave={() => {
+        if (performance.now() < ignoreLeaveUntil.current) return;
+        setDesktopActive(false);
+      }}
+    >
       <iframe
         ref={frameRef}
         id={`splat-${splat.id}`}
@@ -140,23 +214,33 @@ export default function SplatStage({
         src={splat.src}
         allow="fullscreen; xr-spatial-tracking"
         loading={eager ? "eager" : "lazy"}
+        tabIndex={-1}
       />
 
-      {/*
-        Shield: pointer input never reaches the viewer while it is up, so touch
-        and wheel keep scrolling the page.
-      */}
       {isTouch || !isActive ? (
         <button
           type="button"
           className={styles.shield}
-          onClick={() => {
-            if (!isTouch) setIsActive(true);
+          onPointerDown={(event) => {
+            if (!showControls || isTouch || event.button !== 0) return;
+            event.preventDefault();
+            activateDesktop();
           }}
-          tabIndex={isTouch ? -1 : 0}
-          aria-label={isTouch ? t(splat.titleKey) : t("viewer.activate")}
+          onClick={() => {
+            if (!showControls || isTouch) return;
+            activateDesktop();
+          }}
+          tabIndex={isTouch || !showControls ? -1 : 0}
+          aria-label={
+            isTouch
+              ? t(splat.titleKey)
+              : showControls
+                ? t("viewer.activate")
+                : t(splat.titleKey)
+          }
+          aria-hidden={!showControls && !isTouch ? true : undefined}
         >
-          {isTouch ? null : (
+          {isTouch || !showControls ? null : (
             <span className={styles.shieldHint}>{t("viewer.activate")}</span>
           )}
         </button>
@@ -164,7 +248,7 @@ export default function SplatStage({
         <span className={styles.releaseHint}>{t("viewer.release")}</span>
       )}
 
-      {isTouch ? (
+      {showControls && isTouch ? (
         <>
           <Stick
             label={t("viewer.padMove")}
@@ -179,14 +263,16 @@ export default function SplatStage({
         </>
       ) : null}
 
-      <button
-        type="button"
-        className={styles.fullscreen}
-        onClick={() => setIsFull((value) => !value)}
-        aria-pressed={isFull}
-      >
-        {isFull ? t("viewer.fullscreenExit") : t("viewer.fullscreenEnter")}
-      </button>
+      {showControls ? (
+        <button
+          type="button"
+          className={styles.fullscreen}
+          onClick={() => setIsFull((value) => !value)}
+          aria-pressed={isFull}
+        >
+          {isFull ? t("viewer.fullscreenExit") : t("viewer.fullscreenEnter")}
+        </button>
+      ) : null}
     </div>
   );
 }

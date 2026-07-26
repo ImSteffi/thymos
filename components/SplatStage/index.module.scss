@@ -11,7 +11,6 @@
   }
 }
 
-/* Fills the browser viewport without leaving the page, which iOS allows too. */
 .cellFull {
   position: fixed;
   inset: 0;
@@ -56,18 +55,8 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  opacity: 0;
+  opacity: 1;
   backdrop-filter: blur(4px);
-  transition: opacity 150ms ease-out;
-
-  .shield:hover &,
-  .shield:focus-visible & {
-    opacity: 1;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
 }
 
 .releaseHint {
@@ -88,25 +77,41 @@
 }
 
 .pad {
+  --pad: #2faba3;
+
   position: absolute;
   bottom: max(0.6rem, env(safe-area-inset-bottom));
   z-index: 3;
   width: 4.5rem;
   pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
 }
 
 .padMove {
-  left: max(0.7rem, env(safe-area-inset-left));
+  left: max(0.55rem, env(safe-area-inset-left), calc(50% - 8.1rem));
 }
 
 .padLook {
-  right: max(0.7rem, env(safe-area-inset-right));
+  right: max(0.55rem, env(safe-area-inset-right), calc(50% - 8.1rem));
+}
+
+.cellFull .pad {
+  bottom: max(6.4rem, calc(env(safe-area-inset-bottom) + 5.9rem));
+}
+
+.cellFull .padMove {
+  left: max(0.9rem, env(safe-area-inset-left), calc(50% - 8.1rem));
+}
+
+.cellFull .padLook {
+  right: max(0.9rem, env(safe-area-inset-right), calc(50% - 8.1rem));
 }
 
 .padLabel {
   display: block;
   margin-bottom: 0.3rem;
-  color: rgb(255 255 255 / 92%);
+  color: #f2fbfa;
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -120,18 +125,21 @@
   position: relative;
   width: 4.5rem;
   height: 4.5rem;
-  border: 1.5px solid rgb(255 255 255 / 45%);
+  border: 2px solid var(--pad);
   border-radius: 50%;
-  background: radial-gradient(
-    circle at 50% 45%,
-    rgb(255 255 255 / 16%),
-    rgb(0 0 0 / 30%) 70%
-  );
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 8%),
-    0 4px 12px rgb(0 0 0 / 35%);
+  background: rgb(47 171 163 / 28%);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 35%);
   touch-action: none;
   pointer-events: auto;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus,
+  &:focus-visible,
+  &:active {
+    outline: none;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 35%);
+  }
 }
 
 .padKnob {
@@ -140,14 +148,9 @@
   left: 50%;
   width: 1.8rem;
   height: 1.8rem;
-  border: 1.5px solid rgb(255 255 255 / 55%);
+  border: 2px solid #7ee0d8;
   border-radius: 50%;
-  background: radial-gradient(
-    circle at 35% 30%,
-    rgb(255 255 255 / 55%),
-    rgb(230 230 230 / 22%) 55%,
-    rgb(0 0 0 / 35%)
-  );
+  background: var(--pad);
   box-shadow: 0 2px 8px rgb(0 0 0 / 40%);
   transform: translate(-50%, -50%);
   will-change: transform;
@@ -157,7 +160,7 @@
 .fullscreen {
   position: absolute;
   left: 50%;
-  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  bottom: max(0.55rem, env(safe-area-inset-bottom));
   z-index: 4;
   transform: translateX(-50%);
   appearance: none;
@@ -183,4 +186,8 @@
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
+}
+
+.cellFull .fullscreen {
+  bottom: max(2.4rem, calc(env(safe-area-inset-bottom) + 1.9rem));
 }

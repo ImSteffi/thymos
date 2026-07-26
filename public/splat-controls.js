@@ -33,10 +33,6 @@
     return list;
   };
 
-  /**
-   * Direct input starts refused so the host page can always be scrolled over
-   * the viewer. The host unblocks it once a visitor activates the frame.
-   */
   let blocked = EMBEDDED;
 
   function blockDirectInput() {
@@ -71,9 +67,7 @@
   function enableGamingControls() {
     try {
       localStorage.setItem("gamingControls", "true");
-    } catch {
-      // ignore quota / private mode
-    }
+    } catch {}
 
     const check = document.getElementById("gamingControlsCheck");
     if (check instanceof HTMLInputElement && !check.checked) {
