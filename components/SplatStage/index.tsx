@@ -39,10 +39,12 @@ export default function SplatStage({
   splat,
   eager = false,
   onReadyChange,
+  releaseAlign = "center",
 }: {
   splat: Splat;
   eager?: boolean;
   onReadyChange?: (ready: boolean) => void;
+  releaseAlign?: "left" | "right" | "center";
 }) {
   const { t } = useLocale();
   const frameRef = useRef<HTMLIFrameElement>(null);
@@ -82,28 +84,67 @@ export default function SplatStage({
   }, []);
 
   useEffect(() => {
+    let cancelled = false;
+    let timer = 0;
+
     const stillLoading = () => {
       try {
-        const text = frameRef.current?.contentDocument?.body?.innerText ?? "";
-        return /\b\d{1,3}\s*%/.test(text);
-      } catch {
+        const doc = frameRef.current?.contentDocument;
+        if (!doc?.body) return true;
+
+        const wrap = doc.getElementById("loadingWrap");
+        if (wrap && !wrap.classList.contains("hidden")) return true;
+
+        const loadingText = doc.getElementById("loadingText")?.textContent ?? "";
+        if (/\b\d{1,3}\s*%/.test(loadingText) && !/^100\s*%/.test(loadingText.trim())) {
+          return true;
+        }
+
+        const text = doc.body.innerText ?? "";
+        if (/\b\d{1,3}\s*%/.test(text) && !wrap?.classList.contains("hidden")) {
+          return true;
+        }
+
         return false;
+      } catch {
+        return true;
       }
+    };
+
+    const finishIfReady = () => {
+      if (cancelled || stillLoading()) return false;
+      setIsReady(true);
+      return true;
     };
 
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
       if (event.source !== frameRef.current?.contentWindow) return;
       if (event.data?.type !== "thymos-ready") return;
-      if (stillLoading()) return;
-      setIsReady(true);
+      if (finishIfReady()) return;
+
+      window.clearInterval(timer);
+      timer = window.setInterval(() => {
+        if (finishIfReady()) window.clearInterval(timer);
+      }, 200);
     };
 
     window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+      window.removeEventListener("message", onMessage);
+    };
   }, []);
 
   const sendInput = useCallback((enabled: boolean) => {
+    try {
+      const win = frameRef.current?.contentWindow as
+        | (Window & { __thymosInputEnabled?: boolean })
+        | null;
+      // Sync flag immediately — postMessage arrives too late for pointer lock.
+      if (win) win.__thymosInputEnabled = enabled;
+    } catch {}
     frameRef.current?.contentWindow?.postMessage(
       { type: "thymos-input", enabled },
       window.location.origin,
@@ -132,11 +173,18 @@ export default function SplatStage({
 
   const lockPointer = useCallback(() => {
     try {
-      const canvas =
-        frameRef.current?.contentDocument?.querySelector("canvas");
-      if (canvas && document.pointerLockElement !== canvas) {
-        canvas.requestPointerLock();
-      }
+      const win = frameRef.current?.contentWindow as
+        | (Window & { __thymosInputEnabled?: boolean })
+        | null;
+      const doc = frameRef.current?.contentDocument;
+      const canvas = doc?.querySelector("canvas");
+      if (!win || !doc || !canvas) return;
+      win.__thymosInputEnabled = true;
+      if (doc.pointerLockElement === canvas) return;
+      const request = canvas.requestPointerLock as (
+        options?: PointerLockOptions,
+      ) => void;
+      request.call(canvas);
     } catch {}
   }, []);
 
@@ -144,13 +192,23 @@ export default function SplatStage({
     sendInput(!isTouch && isActive);
   }, [isActive, isTouch, sendInput]);
 
+  // Ensure iframe never keeps pointer lock before the user opts in.
+  useEffect(() => {
+    if (isActive) return;
+    sendInput(false);
+    try {
+      frameRef.current?.contentDocument?.exitPointerLock?.();
+    } catch {}
+  }, [isReady, isActive, sendInput]);
+
   const activateDesktop = useCallback(() => {
     if (!isReady || isTouch || isActiveRef.current) return;
     ignoreLeaveUntil.current = performance.now() + 400;
-    setDesktopActive(true);
+    // Enable + lock in the same user-gesture turn, before React swaps the shield.
     sendInput(true);
-    focusFrame();
     lockPointer();
+    setDesktopActive(true);
+    focusFrame();
   }, [focusFrame, isReady, isTouch, lockPointer, sendInput, setDesktopActive]);
 
   useEffect(() => {
@@ -267,7 +325,17 @@ export default function SplatStage({
             }}
             aria-hidden="true"
           />
-          <span className={styles.releaseHint}>{t("viewer.release")}</span>
+          <span
+            className={[
+              styles.releaseHint,
+              releaseAlign === "left" ? styles.releaseHintLeft : "",
+              releaseAlign === "right" ? styles.releaseHintRight : "",
+            ]
+              .filter(Boolean)
+              .join(" ")}
+          >
+            {t("viewer.release")}
+          </span>
         </>
       )}
 

@@ -94,6 +94,8 @@
     "langEt": "ET",
     "brand": "Locus",
     "heroHeadline": "Jaluta kinnisvaras enne külastust",
+    "heroHeadlineHighlight": "Jaluta kinnisvaras",
+    "heroHeadlineAfter": " enne külastust",
     "heroSub": "Skännime su kinnisvara ja paneme mängitava 3D mudeli Teie kuulutusse",
     "loadingWait": "Valmistame ringkäigud…",
     "instructionsStart": "Klõpsa kinnisvarale, et alustada",

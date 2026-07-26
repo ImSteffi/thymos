@@ -6,8 +6,8 @@ import { useLocale } from "@/components/LocaleProvider";
 import type { Locale } from "@/lib/i18n";
 
 export const SPLATS = [
-  { id: "5f41cc74", src: "/ss/s?id=5f41cc74", titleKey: "locus.demoA" },
-  { id: "9a091936", src: "/ss/s?id=9a091936", titleKey: "locus.demoB" },
+  { id: "9a091936", src: "/ss/s?id=9a091936", titleKey: "locus.demoA" },
+  { id: "5f41cc74", src: "/ss/s?id=5f41cc74", titleKey: "locus.demoB" },
 ] as const;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;

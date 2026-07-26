@@ -54,16 +54,20 @@
   touch-action: none;
 }
 
-.shieldHint {
-  padding: 0.55rem 1rem;
-  border: 1px solid rgb(255 255 255 / 35%);
+.shieldHint,
+.releaseHint,
+.fullscreen {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid rgb(255 255 255 / 40%);
   border-radius: 999px;
   background: rgb(10 15 16 / 55%);
-  font-size: 0.75rem;
+  color: #f2f8f8;
+  font: inherit;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 1;
+  white-space: nowrap;
   backdrop-filter: blur(4px);
 }
 
@@ -73,15 +77,29 @@
   left: 50%;
   z-index: 2;
   transform: translateX(-50%);
-  padding: 0.35rem 0.8rem;
-  border-radius: 999px;
-  background: rgb(10 15 16 / 55%);
-  color: #f2f8f8;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
   pointer-events: none;
-  backdrop-filter: blur(4px);
+}
+
+.releaseHintLeft,
+.releaseHintRight {
+  top: auto;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  transform: none;
+}
+
+.releaseHintLeft {
+  left: max(0.75rem, env(safe-area-inset-left));
+  right: auto;
+}
+
+.releaseHintRight {
+  left: auto;
+  right: max(0.75rem, env(safe-area-inset-right));
+}
+
+.cellFull .releaseHintLeft,
+.cellFull .releaseHintRight {
+  bottom: max(2.4rem, calc(env(safe-area-inset-bottom) + 1.9rem));
 }
 
 .pad {
@@ -172,19 +190,7 @@
   z-index: 4;
   transform: translateX(-50%);
   appearance: none;
-  padding: 0.5rem 0.9rem;
-  border: 1px solid rgb(255 255 255 / 40%);
-  border-radius: 999px;
-  background: rgb(10 15 16 / 55%);
-  color: #f2f8f8;
-  font: inherit;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
   cursor: pointer;
-  backdrop-filter: blur(4px);
   transition: background 150ms ease-out;
 
   &:hover {

@@ -46,6 +46,30 @@
 
   const ALWAYS_BLOCK = new Set(["click", "dblclick", "contextmenu"]);
 
+  function setInputEnabled(next) {
+    inputEnabled = next;
+    try {
+      window.__thymosInputEnabled = next;
+    } catch {}
+  }
+
+  function isInputEnabled() {
+    try {
+      if (typeof window.__thymosInputEnabled === "boolean") {
+        return window.__thymosInputEnabled;
+      }
+    } catch {}
+    return inputEnabled;
+  }
+
+  function releasePointerLock() {
+    if (document.pointerLockElement) {
+      try {
+        document.exitPointerLock();
+      } catch {}
+    }
+  }
+
   function isViewerChrome(target) {
     if (!(target instanceof Element)) return false;
     return Boolean(
@@ -74,7 +98,8 @@
         return;
       }
 
-      if (inputEnabled && ALLOW_WHEN_ENABLED.has(event.type)) {
+      // Read the live host flag so look works in the same click as activate.
+      if (isInputEnabled() && ALLOW_WHEN_ENABLED.has(event.type)) {
         return;
       }
 
@@ -117,9 +142,14 @@
   }
 
   function forceWalkMode() {
+    // Don't flip into walk (and its Esc hint) while the official loader is visible.
+    const wrap = document.getElementById("loadingWrap");
+    if (wrap && !wrap.classList.contains("hidden")) return;
+
     const fps = document.getElementById("fpsCamera");
     if (!fps || fps.classList.contains("hidden")) return;
     if (!fps.classList.contains("active")) fps.click();
+    if (!isInputEnabled()) releasePointerLock();
   }
 
   function listenToHost() {
@@ -137,14 +167,10 @@
       }
 
       if (data.type === "thymos-input") {
-        inputEnabled = !!data.enabled;
-        if (!inputEnabled) {
+        setInputEnabled(!!data.enabled);
+        if (!isInputEnabled()) {
           axes[0] = axes[1] = axes[2] = axes[3] = 0;
-          if (document.pointerLockElement) {
-            try {
-              document.exitPointerLock();
-            } catch {}
-          }
+          releasePointerLock();
         } else {
           forceWalkMode();
         }
@@ -153,14 +179,19 @@
   }
 
   function boot() {
+    setInputEnabled(!EMBEDDED);
     listenToHost();
-    if (EMBEDDED) blockDirectInput();
+    if (EMBEDDED) {
+      blockDirectInput();
+      releasePointerLock();
+    }
     enableGamingControls();
     forceWalkMode();
 
     const obs = new MutationObserver(() => {
       enableGamingControls();
       forceWalkMode();
+      if (EMBEDDED && !isInputEnabled()) releasePointerLock();
     });
     obs.observe(document.documentElement, {
       subtree: true,
@@ -173,6 +204,7 @@
     const tick = setInterval(() => {
       enableGamingControls();
       forceWalkMode();
+      if (EMBEDDED && !isInputEnabled()) releasePointerLock();
       if (++n > 80) clearInterval(tick);
     }, 250);
   }

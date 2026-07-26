@@ -12,11 +12,40 @@ const EARLY = `
   console.warn = silent;
 })();
 </script>
+<script id="thymos-splat-lock-gate">
+(() => {
+  // SuperSplat requests pointer lock when walk mode is forced on load.
+  // Gate it until the host page explicitly enables input.
+  const embedded = window.parent !== window;
+  if (!embedded) return;
+
+  window.__thymosInputEnabled = false;
+
+  const original = Element.prototype.requestPointerLock;
+  Element.prototype.requestPointerLock = function (...args) {
+    if (!window.__thymosInputEnabled) {
+      return;
+    }
+    return original.apply(this, args);
+  };
+
+  const release = () => {
+    if (window.__thymosInputEnabled) return;
+    if (!document.pointerLockElement) return;
+    try {
+      document.exitPointerLock();
+    } catch {}
+  };
+
+  document.addEventListener("pointerlockchange", release);
+  setInterval(release, 200);
+})();
+</script>
 <script id="thymos-splat-ready">
 (() => {
   let sent = false;
-  let lastResourceAt = 0;
-  let inflight = 0;
+  let sawLoadingUi = false;
+  let firstFrameFired = false;
 
   const notify = () => {
     if (sent) return;
@@ -26,86 +55,73 @@ const EARLY = `
     } catch {}
   };
 
-  const canvasReady = () => {
-    const canvas = document.querySelector("canvas");
-    return (
-      canvas instanceof HTMLCanvasElement &&
-      canvas.width > 2 &&
-      canvas.height > 2
-    );
-  };
+  const loadingWrap = () => document.getElementById("loadingWrap");
 
-  const progressInDom = () => {
-    const root = document.body;
-    if (!root) return false;
-    return /\\b\\d{1,3}\\s*%/.test(root.innerText || "");
+  const sceneLoaded = () => {
+    const wrap = loadingWrap();
+    if (!wrap) return false;
+
+    if (!wrap.classList.contains("hidden")) {
+      sawLoadingUi = true;
+      return false;
+    }
+
+    const text = (document.getElementById("loadingText")?.textContent ?? "").trim();
+    if (/^\\d{1,3}\\s*%$/.test(text) && text !== "100%") {
+      sawLoadingUi = true;
+      return false;
+    }
+
+    // Ready only after the loader has dismissed, and we have a strong signal.
+    return sawLoadingUi || firstFrameFired || text === "100%";
   };
 
   const maybeReady = () => {
     if (sent) return;
-    if (!canvasReady()) return;
-    if (progressInDom()) return;
-    if (inflight > 0) return;
-    if (!lastResourceAt) return;
-    if (performance.now() - lastResourceAt < 1000) return;
+    if (!sceneLoaded()) return;
     notify();
   };
 
-  const markResource = () => {
-    lastResourceAt = performance.now();
-  };
-
-  const trackPromise = (promise) => {
-    inflight += 1;
-    markResource();
-    const done = () => {
-      inflight = Math.max(0, inflight - 1);
-      markResource();
-      maybeReady();
-    };
-    promise.then(done, done);
-    return promise;
-  };
-
-  const originalFetch = window.fetch.bind(window);
-  window.fetch = (input, init) => trackPromise(originalFetch(input, init));
-
-  const XO = XMLHttpRequest.prototype.open;
-  const XS = XMLHttpRequest.prototype.send;
-  XMLHttpRequest.prototype.open = function (...args) {
-    this.addEventListener("loadend", () => {
-      markResource();
-      maybeReady();
+  const watchWrap = () => {
+    const wrap = loadingWrap();
+    if (!wrap) return;
+    if (!wrap.classList.contains("hidden")) sawLoadingUi = true;
+    const obs = new MutationObserver(() => {
+      if (!wrap.classList.contains("hidden")) sawLoadingUi = true;
+      else maybeReady();
     });
-    return XO.apply(this, args);
-  };
-  XMLHttpRequest.prototype.send = function (...args) {
-    inflight += 1;
-    markResource();
-    this.addEventListener(
-      "loadend",
-      () => {
-        inflight = Math.max(0, inflight - 1);
-        markResource();
-        maybeReady();
-      },
-      { once: true },
-    );
-    return XS.apply(this, args);
+    obs.observe(wrap, { attributes: true, attributeFilter: ["class"] });
   };
 
-  try {
-    const po = new PerformanceObserver((list) => {
-      if (list.getEntries().length) {
-        markResource();
-        maybeReady();
+  const prevFirstFrame = window.firstFrame;
+  window.firstFrame = () => {
+    firstFrameFired = true;
+    try {
+      if (typeof prevFirstFrame === "function") prevFirstFrame();
+    } catch {}
+    maybeReady();
+  };
+
+  const boot = () => {
+    watchWrap();
+    const find = setInterval(() => {
+      if (loadingWrap()) {
+        watchWrap();
+        clearInterval(find);
       }
-    });
-    po.observe({ type: "resource", buffered: true });
-  } catch {}
+      maybeReady();
+    }, 200);
+    setTimeout(() => clearInterval(find), 120000);
+    setTimeout(() => {
+      if (sceneLoaded()) notify();
+    }, 90000);
+  };
 
-  setInterval(maybeReady, 250);
-  setTimeout(notify, 90000);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
 })();
 </script>
 `;
@@ -130,7 +146,9 @@ const INJECT = `
   #infoPanel,
   #annotationNav,
   #tooltip,
-  #joystickBase {
+  #joystickBase,
+  #enterFullscreen,
+  #exitFullscreen {
     display: none !important;
   }
 
@@ -142,7 +160,10 @@ const INJECT = `
 <link rel="stylesheet" href="/splat-controls.css" />
 <script id="thymos-splat-walk">
 (() => {
+  let allowed = false;
+
   const forceWalk = () => {
+    if (!allowed) return false;
     const fps = document.getElementById("fpsCamera");
     if (!fps || fps.classList.contains("hidden")) return false;
     if (!fps.classList.contains("active")) fps.click();
@@ -150,16 +171,36 @@ const INJECT = `
   };
 
   const boot = () => {
-    forceWalk();
-    const obs = new MutationObserver(forceWalk);
+    window.addEventListener("message", (event) => {
+      if (event.origin !== window.location.origin) return;
+      if (event.data?.type !== "thymos-input") return;
+      allowed = !!event.data.enabled;
+      if (allowed) forceWalk();
+    });
+
+    // Also allow walk once the official loader is gone (mode ready, no lock).
+    const armWhenLoaded = () => {
+      const wrap = document.getElementById("loadingWrap");
+      if (wrap?.classList.contains("hidden")) {
+        // Keep walk prepared without requiring host input yet — lock gate blocks pointer lock.
+        const fps = document.getElementById("fpsCamera");
+        if (fps && !fps.classList.contains("hidden") && !fps.classList.contains("active")) {
+          fps.click();
+        }
+      }
+    };
+
+    const obs = new MutationObserver(armWhenLoaded);
     obs.observe(document.documentElement, {
       subtree: true,
       childList: true,
       attributes: true,
       attributeFilter: ["class"],
     });
-    // Keep enforcing — SuperSplat may fall back to fly/drone after load or lock.
-    setInterval(forceWalk, 400);
+    setInterval(() => {
+      armWhenLoaded();
+      forceWalk();
+    }, 400);
   };
 
   if (document.readyState === "loading") {

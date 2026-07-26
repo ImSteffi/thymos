@@ -82,7 +82,7 @@
     "fullscreenEnter": "Fullscreen",
     "fullscreenExit": "Close fullscreen",
     "activate": "Click to begin",
-    "release": "Esc to escape",
+    "release": "ESC TO ESCAPE",
     "splatA": "3D scan A",
     "splatB": "3D scan B"
   },
@@ -94,6 +94,8 @@
     "langEt": "ET",
     "brand": "Locus",
     "heroHeadline": "Walk the property before you visit",
+    "heroHeadlineHighlight": "Walk the property",
+    "heroHeadlineAfter": " before you visit",
     "heroSub": "We scan the property and put a playable 3D model on your listing site",
     "loadingWait": "Preparing the walkthroughs…",
     "instructionsStart": "Click on property to start interacting",
