@@ -22,7 +22,7 @@ export type Splat = {
 const TOUCH_QUERY = "(hover: none) and (pointer: coarse)";
 const DEADZONE = 0.08;
 const MOVE_CEILING = 1;
-const LOOK_CEILING = 7.5;
+const LOOK_CEILING = 5;
 
 type Vector = { x: number; y: number };
 
@@ -130,6 +130,16 @@ export default function SplatStage({
     });
   }, []);
 
+  const lockPointer = useCallback(() => {
+    try {
+      const canvas =
+        frameRef.current?.contentDocument?.querySelector("canvas");
+      if (canvas && document.pointerLockElement !== canvas) {
+        canvas.requestPointerLock();
+      }
+    } catch {}
+  }, []);
+
   useEffect(() => {
     sendInput(!isTouch && isActive);
   }, [isActive, isTouch, sendInput]);
@@ -140,7 +150,8 @@ export default function SplatStage({
     setDesktopActive(true);
     sendInput(true);
     focusFrame();
-  }, [focusFrame, isReady, isTouch, sendInput, setDesktopActive]);
+    lockPointer();
+  }, [focusFrame, isReady, isTouch, lockPointer, sendInput, setDesktopActive]);
 
   useEffect(() => {
     if (!isTouch || !isReady) return;
@@ -245,7 +256,19 @@ export default function SplatStage({
           )}
         </button>
       ) : (
-        <span className={styles.releaseHint}>{t("viewer.release")}</span>
+        <>
+          <div
+            className={styles.capture}
+            onPointerDown={(event) => {
+              if (event.button !== 0) return;
+              event.preventDefault();
+              focusFrame();
+              lockPointer();
+            }}
+            aria-hidden="true"
+          />
+          <span className={styles.releaseHint}>{t("viewer.release")}</span>
+        </>
       )}
 
       {showControls && isTouch ? (

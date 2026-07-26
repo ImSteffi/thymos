@@ -142,28 +142,24 @@ const INJECT = `
 <link rel="stylesheet" href="/splat-controls.css" />
 <script id="thymos-splat-walk">
 (() => {
-  const tryWalk = () => {
-    const btn = document.getElementById("fpsCamera");
-    if (!btn || btn.classList.contains("hidden")) return false;
-    if (!btn.classList.contains("active")) btn.click();
-    return btn.classList.contains("active");
+  const forceWalk = () => {
+    const fps = document.getElementById("fpsCamera");
+    if (!fps || fps.classList.contains("hidden")) return false;
+    if (!fps.classList.contains("active")) fps.click();
+    return fps.classList.contains("active");
   };
 
   const boot = () => {
-    if (tryWalk()) return;
-    const obs = new MutationObserver(() => {
-      if (tryWalk()) obs.disconnect();
-    });
+    forceWalk();
+    const obs = new MutationObserver(forceWalk);
     obs.observe(document.documentElement, {
       subtree: true,
       childList: true,
       attributes: true,
       attributeFilter: ["class"],
     });
-    let n = 0;
-    const tick = setInterval(() => {
-      if (tryWalk() || ++n > 120) clearInterval(tick);
-    }, 250);
+    // Keep enforcing — SuperSplat may fall back to fly/drone after load or lock.
+    setInterval(forceWalk, 400);
   };
 
   if (document.readyState === "loading") {

@@ -33,11 +33,51 @@
     return list;
   };
 
-  let blocked = EMBEDDED;
+  // When embedded: block scene picks. Host-enabled input = keyboard + look only.
+  // Viewer chrome clicks must still work so we can force walk mode.
+  let inputEnabled = !EMBEDDED;
+
+  const ALLOW_WHEN_ENABLED = new Set([
+    "keydown",
+    "pointermove",
+    "mousemove",
+    "wheel",
+  ]);
+
+  const ALWAYS_BLOCK = new Set(["click", "dblclick", "contextmenu"]);
+
+  function isViewerChrome(target) {
+    if (!(target instanceof Element)) return false;
+    return Boolean(
+      target.closest(
+        [
+          "#fpsCamera",
+          "#flyCamera",
+          "#orbitCamera",
+          "#gamingControlsCheck",
+          "#settingsPanel",
+          "#buttonsContainer",
+          "label[for='gamingControlsCheck']",
+        ].join(","),
+      ),
+    );
+  }
 
   function blockDirectInput() {
     const swallow = (event) => {
-      if (!blocked) return;
+      if (!EMBEDDED) return;
+      if (isViewerChrome(event.target)) return;
+
+      if (ALWAYS_BLOCK.has(event.type)) {
+        event.stopPropagation();
+        if (event.cancelable) event.preventDefault();
+        return;
+      }
+
+      if (inputEnabled && ALLOW_WHEN_ENABLED.has(event.type)) {
+        return;
+      }
+
       event.stopPropagation();
       if (event.type === "wheel" && event.cancelable) event.preventDefault();
     };
@@ -55,6 +95,7 @@
       "wheel",
       "contextmenu",
       "dblclick",
+      "click",
       "keydown",
     ]) {
       window.addEventListener(type, swallow, {
@@ -75,6 +116,12 @@
     }
   }
 
+  function forceWalkMode() {
+    const fps = document.getElementById("fpsCamera");
+    if (!fps || fps.classList.contains("hidden")) return;
+    if (!fps.classList.contains("active")) fps.click();
+  }
+
   function listenToHost() {
     window.addEventListener("message", (event) => {
       if (event.origin !== window.location.origin) return;
@@ -90,8 +137,17 @@
       }
 
       if (data.type === "thymos-input") {
-        blocked = !data.enabled;
-        if (blocked) axes[0] = axes[1] = axes[2] = axes[3] = 0;
+        inputEnabled = !!data.enabled;
+        if (!inputEnabled) {
+          axes[0] = axes[1] = axes[2] = axes[3] = 0;
+          if (document.pointerLockElement) {
+            try {
+              document.exitPointerLock();
+            } catch {}
+          }
+        } else {
+          forceWalkMode();
+        }
       }
     });
   }
@@ -100,11 +156,24 @@
     listenToHost();
     if (EMBEDDED) blockDirectInput();
     enableGamingControls();
+    forceWalkMode();
+
+    const obs = new MutationObserver(() => {
+      enableGamingControls();
+      forceWalkMode();
+    });
+    obs.observe(document.documentElement, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ["class", "checked"],
+    });
 
     let n = 0;
     const tick = setInterval(() => {
       enableGamingControls();
-      if (++n > 40) clearInterval(tick);
+      forceWalkMode();
+      if (++n > 80) clearInterval(tick);
     }, 250);
   }
 

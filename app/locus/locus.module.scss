@@ -156,9 +156,27 @@
 }
 
 .instructions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
   width: fit-content;
   max-width: calc(100% - 1rem);
   margin: var(--section-gap) auto 0;
+}
+
+.instructionsLead {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--locus-display), system-ui, sans-serif;
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.instructionsPill {
   padding: 3px;
   border-radius: var(--round);
   background: #000000;

@@ -101,56 +101,61 @@ export default function LocusView() {
         </div>
 
         <div className={styles.instructions} role="note">
-          <div className={styles.instructionsInner}>
-            {isTouch ? (
-              <div className={styles.instructionsTouch}>
-                <span className={styles.instructionsCopy}>
-                  {t("locus.instructionsUse")}
-                </span>
-                <span className={styles.joyIcon} aria-hidden="true" />
-                <span className={styles.joyIcon} aria-hidden="true" />
-                <span className={styles.instructionsCopy}>
-                  {t("locus.instructionsInteract")}
-                </span>
-              </div>
-            ) : (
-              <div className={styles.instructionsDesktop}>
-                <span className={styles.instructionsCopy}>
-                  {t("locus.instructionsMove")}
-                </span>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  className={styles.keyIcon}
-                  src="/locus/WASD.png"
-                  alt="WASD"
-                  width={96}
-                  height={64}
-                />
-                <span className={styles.instructionsCopy}>
-                  {t("locus.instructionsOr")}
-                </span>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  className={styles.keyIcon}
-                  src="/locus/arrows.png"
-                  alt={t("locus.instructionsArrows")}
-                  width={96}
-                  height={64}
-                />
-                <span className={styles.instructionsSep} aria-hidden="true" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  className={styles.mouseIcon}
-                  src="/locus/mouse.svg"
-                  alt=""
-                  width={24}
-                  height={24}
-                />
-                <span className={styles.instructionsCopy}>
-                  {t("locus.instructionsLook")}
-                </span>
-              </div>
-            )}
+          <p className={styles.instructionsLead}>
+            {t("locus.instructionsStart")}
+          </p>
+          <div className={styles.instructionsPill}>
+            <div className={styles.instructionsInner}>
+              {isTouch ? (
+                <div className={styles.instructionsTouch}>
+                  <span className={styles.instructionsCopy}>
+                    {t("locus.instructionsUse")}
+                  </span>
+                  <span className={styles.joyIcon} aria-hidden="true" />
+                  <span className={styles.joyIcon} aria-hidden="true" />
+                  <span className={styles.instructionsCopy}>
+                    {t("locus.instructionsInteract")}
+                  </span>
+                </div>
+              ) : (
+                <div className={styles.instructionsDesktop}>
+                  <span className={styles.instructionsCopy}>
+                    {t("locus.instructionsMove")}
+                  </span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    className={styles.keyIcon}
+                    src="/locus/WASD.png"
+                    alt="WASD"
+                    width={96}
+                    height={64}
+                  />
+                  <span className={styles.instructionsCopy}>
+                    {t("locus.instructionsOr")}
+                  </span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    className={styles.keyIcon}
+                    src="/locus/arrows.png"
+                    alt={t("locus.instructionsArrows")}
+                    width={96}
+                    height={64}
+                  />
+                  <span className={styles.instructionsSep} aria-hidden="true" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    className={styles.mouseIcon}
+                    src="/locus/mouse.svg"
+                    alt=""
+                    width={24}
+                    height={24}
+                  />
+                  <span className={styles.instructionsCopy}>
+                    {t("locus.instructionsLook")}
+                  </span>
+                </div>
+              )}
+            </div>
           </div>
         </div>
 

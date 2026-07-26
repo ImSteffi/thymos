@@ -46,6 +46,14 @@
   cursor: pointer;
 }
 
+.capture {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: none;
+  touch-action: none;
+}
+
 .shieldHint {
   padding: 0.55rem 1rem;
   border: 1px solid rgb(255 255 255 / 35%);
@@ -82,18 +90,18 @@
   position: absolute;
   bottom: max(0.6rem, env(safe-area-inset-bottom));
   z-index: 3;
-  width: 4.5rem;
+  width: 6.25rem;
   pointer-events: none;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
 
 .padMove {
-  left: max(0.55rem, env(safe-area-inset-left), calc(50% - 8.1rem));
+  left: max(0.55rem, env(safe-area-inset-left), calc(50% - 10.5rem));
 }
 
 .padLook {
-  right: max(0.55rem, env(safe-area-inset-right), calc(50% - 8.1rem));
+  right: max(0.55rem, env(safe-area-inset-right), calc(50% - 10.5rem));
 }
 
 .cellFull .pad {
@@ -101,18 +109,18 @@
 }
 
 .cellFull .padMove {
-  left: max(0.9rem, env(safe-area-inset-left), calc(50% - 8.1rem));
+  left: max(0.9rem, env(safe-area-inset-left), calc(50% - 10.5rem));
 }
 
 .cellFull .padLook {
-  right: max(0.9rem, env(safe-area-inset-right), calc(50% - 8.1rem));
+  right: max(0.9rem, env(safe-area-inset-right), calc(50% - 10.5rem));
 }
 
 .padLabel {
   display: block;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.35rem;
   color: #f2fbfa;
-  font-size: 0.58rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1;
@@ -123,8 +131,8 @@
 
 .padBase {
   position: relative;
-  width: 4.5rem;
-  height: 4.5rem;
+  width: 6.25rem;
+  height: 6.25rem;
   border: 2px solid var(--pad);
   border-radius: 50%;
   background: rgb(47 171 163 / 28%);
@@ -146,8 +154,8 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 1.8rem;
-  height: 1.8rem;
+  width: 2.5rem;
+  height: 2.5rem;
   border: 2px solid #7ee0d8;
   border-radius: 50%;
   background: var(--pad);
