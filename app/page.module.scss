@@ -1,12 +1,39 @@
 @use "./tokens" as *;
 
 .app {
-  position: relative;
-  min-height: 100svh;
+  height: 100svh;
+  overflow: hidden;
   background: $paper;
   color: $ink;
 }
 
 .main {
-  min-height: 100svh;
+  height: 100%;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .app {
+    height: auto;
+    overflow: visible;
+  }
+
+  .main {
+    height: auto;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main {
+    scroll-behavior: auto;
+  }
 }

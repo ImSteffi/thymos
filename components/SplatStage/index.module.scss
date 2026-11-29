@@ -11,6 +11,17 @@
   }
 }
 
+.cellCompact {
+  aspect-ratio: 16 / 10;
+  max-height: 18rem;
+
+  @media (min-width: 880px) {
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+    max-height: 18rem;
+  }
+}
+
 .cellFull {
   position: fixed;
   inset: 0;

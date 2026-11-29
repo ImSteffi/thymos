@@ -11,10 +11,14 @@
   display: grid;
   grid-template-rows: auto 1fr;
   width: 100%;
+  height: 100svh;
   min-height: 100svh;
   padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.5rem, 5vw, 4rem);
   background: $paper;
   color: $ink;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 .mast {
@@ -27,6 +31,24 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: $mute;
+}
+
+
+.mastLink {
+  grid-column: 1;
+  justify-self: start;
+  color: $mute;
+  text-decoration: none;
+  transition: color 160ms ease;
+
+  &:hover {
+    color: $blue;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $ink;
+    outline-offset: 3px;
+  }
 }
 
 .mastCenter {
@@ -44,21 +66,6 @@
   letter-spacing: 0.02em;
 }
 
-.mailto {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: $mute;
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
-  cursor: pointer;
-
-  &:hover {
-    color: $blue;
-  }
-}
 
 .lang {
   grid-column: 3;
@@ -102,12 +109,14 @@
   grid-template-columns: repeat(4, 1fr);
   grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: clamp(0.75rem, 1.5vw, 1.1rem);
+  min-height: 0;
 }
 
 .cell {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  min-height: 0;
   padding: clamp(1.25rem, 2vw, 1.9rem);
   border: 1px solid $sand;
   border-radius: $radius;
@@ -288,15 +297,37 @@
 }
 
 .title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18em;
+  margin: 0;
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(2.2rem, 4.5vw, 3.9rem);
+  font-size: clamp(1.7rem, 3.1vw, 2.9rem);
   font-weight: 900;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.titleLine {
+  display: block;
 }
 
 .emphasis {
   color: $blue;
+}
+
+.headline {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.8rem, 1.4vw, 1.2rem);
+}
+
+.sub {
+  margin: 0;
+  max-width: 32rem;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.4;
+  color: $mute;
 }
 
 // Thin neon beam on the border only (center masked out).
@@ -372,45 +403,177 @@
   }
 }
 
-.value {
-  grid-column: 3 / 4;
-  grid-row: 1 / 2;
+.about,
+.services {
+  grid-column: 3 / 5;
+  justify-content: flex-start;
+  gap: clamp(0.85rem, 1.4vw, 1.2rem);
+  overflow: auto;
 }
 
-.accent {
-  grid-column: 4 / 5;
+.about {
   grid-row: 1 / 2;
-  background: $blue;
+  justify-content: space-between;
+}
+
+.services {
+  grid-row: 2 / 3;
+}
+
+.chip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-top: auto;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid $sand;
+  border-radius: $radius;
+  background: $paper;
+}
+
+.chipAccent {
   border-color: $blue;
+  background: $blue;
   color: $white;
 
-  .lbl {
-    color: rgba(255, 255, 255, 0.82);
+  .chipKicker,
+  .chipLabel {
+    color: rgba(255, 255, 255, 0.85);
   }
 }
 
-.big {
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(2.2rem, 4.5vw, 3.9rem);
-  font-weight: 900;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
+.chipKicker {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: $mute;
 }
 
-.lbl {
-  margin-top: 0.7rem;
-  font-size: clamp(0.92rem, 1.1vw, 1.05rem);
+.chipBig {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.3rem, 1.9vw, 1.75rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.chipLabel {
+  font-size: clamp(0.78rem, 0.9vw, 0.86rem);
   line-height: 1.3;
   color: $mute;
 }
 
-.stack {
-  grid-column: 3 / 5;
-  grid-row: 2 / 3;
-  gap: 0.85rem;
+.serviceList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1.1vw, 0.9rem);
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.stackTitle {
+.service {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  height: 100%;
+  container-type: inline-size;
+  padding: clamp(0.85rem, 1.3vw, 1.15rem);
+  border: 1px solid $sand;
+  border-radius: $radius;
+  background: $paper;
+  color: $ink;
+  text-decoration: none;
+  transition: border-color 160ms ease;
+
+  &:hover {
+    border-color: $blue;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $ink;
+    outline-offset: 3px;
+  }
+}
+
+.serviceTitle {
+  font-family: var(--font-display), system-ui, sans-serif;
+  // Scales with the card so long words (e.g. "Automatiseerimine") fit.
+  font-size: clamp(1.1rem, 9.5cqi, 2rem);
+  overflow-wrap: anywhere;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.serviceBody {
+  font-size: clamp(0.84rem, 0.98vw, 0.95rem);
+  line-height: 1.4;
+  color: $mute;
+}
+
+.serviceTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: auto;
+}
+
+.serviceTag {
+  padding: 0.15rem 0.45rem;
+  border: 1px solid $sand;
+  border-radius: $radius-sm;
+  background: $white;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: $ink;
+}
+
+.serviceLink {
+  margin-top: 0.35rem;
+  color: $blue;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.9rem, 1.6vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid $ink;
+}
+
+
+.stepTitle {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.15rem, 1.7vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.stepBody {
+  margin: 0;
+  font-size: clamp(0.86rem, 1vw, 0.98rem);
+  line-height: 1.4;
+  color: $mute;
+}
+
+.aboutTitle {
   font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -418,54 +581,23 @@
   color: $mute;
 }
 
-.projects {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.55rem;
-  flex: 1;
+.aboutBody {
   margin: 0;
-  padding: 0;
-  list-style: none;
-  min-height: 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid $sand;
+  font-size: clamp(0.84rem, 0.98vw, 0.95rem);
+  line-height: 1.45;
+  color: $mute;
 }
 
-.project {
-  display: flex;
-  align-items: center;
-  min-height: 0;
-  padding: 0;
-  border: 1px solid $sand;
-  border-radius: $radius-sm;
-  background: $paper;
-  transition: border-color 160ms ease;
-
-  &:hover {
-    border-color: $blue;
-  }
-}
-
-.projectLink {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-height: 100%;
-  padding: 0.75rem 0.8rem;
-  color: inherit;
-  text-decoration: none;
-}
-
-.projectTitle {
-  font-size: clamp(0.92rem, 1.1vw, 1.05rem);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.3;
-  color: $ink;
-}
 
 @media (max-width: 860px) {
   .hero {
+    height: auto;
     min-height: auto;
     padding-bottom: 2rem;
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
   }
 
   .bento {
@@ -477,14 +609,15 @@
     min-height: 42svh;
   }
 
-  .title,
-  .big {
+  .steps,
+  .serviceList {
+    grid-template-columns: 1fr;
+  }
+
+  .title {
     font-size: clamp(2rem, 8vw, 3rem);
   }
 
-  .projects {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 480px) {
@@ -496,9 +629,6 @@
     gap: 0.65rem;
   }
 
-  .projects {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -5,7 +5,7 @@ import IntlTelInput from "@intl-tel-input/react";
 import "intl-tel-input/styles";
 
 import { useLocale } from "@/components/LocaleProvider";
-import { BUILD_SLUGS } from "@/lib/builds";
+import { INQUIRY_TYPES, type InquiryType } from "@/lib/inquiry";
 
 import styles from "./index.module.scss";
 
@@ -33,7 +33,13 @@ const API_ERROR_KEYS: Record<string, string> = {
   send_failed: "inquiry.errors.sendFailed",
 };
 
-export default function Inquiry() {
+export default function Inquiry({
+  defaultProject,
+  titleKey = "inquiry.title",
+}: {
+  defaultProject?: InquiryType;
+  titleKey?: string;
+} = {}) {
   const { t } = useLocale();
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -152,15 +158,11 @@ export default function Inquiry() {
   };
 
   return (
-    <section
-      id="inquiry"
-      className={styles.inquiry}
-      aria-labelledby="inquiry-heading"
-    >
+    <div className={styles.inquiry}>
       <div className={styles.header}>
         <span className={styles.eyebrow}>{t("inquiry.eyebrow")}</span>
         <h2 id="inquiry-heading" className={styles.title}>
-          {t("inquiry.title")}
+          {t(titleKey)}
         </h2>
       </div>
 
@@ -210,16 +212,16 @@ export default function Inquiry() {
               .join(" ")}
             name="project"
             required
-            defaultValue=""
+            defaultValue={defaultProject ?? ""}
             aria-invalid={Boolean(errors.project)}
             aria-describedby={errors.project ? "error-project" : undefined}
           >
             <option value="" disabled>
               {t("inquiry.projectSelect")}
             </option>
-            {BUILD_SLUGS.map((slug) => (
-              <option key={slug} value={slug}>
-                {t(`builds.${slug}`)}
+            {INQUIRY_TYPES.map((type) => (
+              <option key={type} value={type}>
+                {t(`inquiry.types.${type}`)}
               </option>
             ))}
           </select>
@@ -261,14 +263,14 @@ export default function Inquiry() {
           ) : null}
         </div>
 
-        <label className={`${styles.field} ${styles.fieldFull}`}>
+        <label className={`${styles.field} ${styles.fieldGrow}`}>
           <span className={styles.label}>{t("inquiry.message")}</span>
           <textarea
             className={[styles.textarea, errors.message ? styles.invalid : ""]
               .filter(Boolean)
               .join(" ")}
             name="message"
-            rows={4}
+            rows={3}
             required
             maxLength={MESSAGE_MAX}
             aria-invalid={Boolean(errors.message)}
@@ -323,6 +325,6 @@ export default function Inquiry() {
           ) : null}
         </div>
       </form>
-    </section>
+    </div>
   );
 }

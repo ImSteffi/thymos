@@ -1,11 +1,16 @@
 import { NextResponse } from "next/server";
 
-import { BUILD_SLUGS } from "@/lib/builds";
+import { INQUIRY_TYPES, isInquiryType } from "@/lib/inquiry";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
 const NAME_MAX = 200;
 const MESSAGE_MAX = 10000;
-const PROJECT_TYPES = new Set<string>(BUILD_SLUGS);
+const PROJECT_LABELS: Record<(typeof INQUIRY_TYPES)[number], string> = {
+  website: "Website",
+  "internal-tool": "Internal tool",
+  scan: "3D scan",
+  other: "Other",
+};
 
 type InquiryBody = {
   name?: string;
@@ -40,7 +45,7 @@ export async function POST(request: Request) {
   if (!EMAIL_RE.test(email)) {
     return NextResponse.json({ error: "invalid_email" }, { status: 400 });
   }
-  if (!PROJECT_TYPES.has(project)) {
+  if (!isInquiryType(project)) {
     return NextResponse.json({ error: "invalid_project" }, { status: 400 });
   }
   if (!message || message.length > MESSAGE_MAX) {
@@ -53,7 +58,7 @@ export async function POST(request: Request) {
   const text = [
     `Company: ${name}`,
     `Email: ${email}`,
-    `Project: ${project}`,
+    `Project: ${PROJECT_LABELS[project]}`,
     phone ? `Phone: ${phone}` : null,
     "",
     message,
@@ -71,7 +76,7 @@ export async function POST(request: Request) {
       from,
       to: [to],
       reply_to: email,
-      subject: `Project inquiry — ${project}`,
+      subject: `Project inquiry — ${PROJECT_LABELS[project]}`,
       text,
     }),
   });

@@ -1,0 +1,317 @@
+@use "../../tokens" as *;
+
+.work {
+  box-sizing: border-box;
+  height: 100svh;
+  padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1.5rem, 5vw, 4rem);
+  background: $paper;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 0.5fr)) minmax(0, 1fr);
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: column;
+  gap: clamp(0.75rem, 1.5vw, 1.1rem);
+  height: 100%;
+  min-height: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  min-height: 0;
+  margin: 0;
+  padding: clamp(1rem, 1.6vw, 1.4rem);
+  border: 1px solid $sand;
+  border-radius: $radius;
+  background: $card;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $blue;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $ink;
+    outline-offset: 3px;
+  }
+}
+
+.kicker,
+.dialogKicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $mute;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.cardLogo {
+  flex: none;
+  width: clamp(2rem, 2.6vw, 2.6rem);
+  height: clamp(2rem, 2.6vw, 2.6rem);
+  border: 1px solid $sand;
+  border-radius: $radius;
+  background: $white;
+  object-fit: contain;
+}
+
+.cardTitle {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.25rem, 1.75vw, 1.7rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: $ink;
+}
+
+.cardLine {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: $mute;
+  font-size: clamp(0.9rem, 1.05vw, 1rem);
+  line-height: 1.35;
+}
+
+.cardAction {
+  margin-top: auto;
+  color: $blue;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.panel {
+  grid-column: 3;
+  grid-row: 1 / span 4;
+  height: 100%;
+  min-height: 0;
+}
+
+.dialog {
+  width: min(36rem, calc(100vw - 2rem));
+  max-height: min(85svh, 44rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid $sand;
+  border-radius: $radius;
+  background: $card;
+  color: $ink;
+  overflow: auto;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    overlay 180ms ease allow-discrete,
+    display 180ms ease allow-discrete;
+
+  &::backdrop {
+    background: rgba(10, 12, 10, 0.62);
+  }
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.dialogWide {
+  width: min(52rem, calc(100vw - 2rem));
+}
+
+.dialogBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.close {
+  align-self: flex-end;
+  margin: 0;
+  padding: 0.2rem 0;
+  border: 0;
+  background: none;
+  color: $mute;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &:hover {
+    color: $ink;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $ink;
+    outline-offset: 3px;
+  }
+}
+
+.dialogTitle {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.dialogCopy {
+  margin: 0;
+  max-width: 62ch;
+  color: $ink;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.part {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  padding-top: 0.9rem;
+  border-top: 1px solid $sand;
+}
+
+.partTitle {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 62ch;
+  color: $mute;
+  font-size: 0.95rem;
+  line-height: 1.45;
+
+  li {
+    position: relative;
+    padding-left: 1.1rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.6em;
+      left: 0;
+      width: 0.4rem;
+      height: 0.4rem;
+      background: $blue;
+    }
+  }
+}
+
+.note {
+  margin: 0;
+  max-width: 62ch;
+  color: $mute;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.visit {
+  color: $blue;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    color: $blue-hover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $ink;
+    outline-offset: 3px;
+  }
+}
+
+.figure {
+  width: 100%;
+  margin: 0.35rem 0 0;
+}
+
+.figureImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid $sand;
+  border-radius: $radius;
+}
+
+.figureCaption {
+  margin-top: 0.45rem;
+  color: $mute;
+  font-size: 0.8rem;
+}
+
+.clip {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: min(26rem, 50svh);
+  border-radius: $radius;
+  background: $ink;
+}
+
+.scan {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 860px) {
+  .work {
+    height: auto;
+    min-height: 0;
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+  }
+
+  .bento {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+
+  .card {
+    min-height: 9rem;
+  }
+
+  .panel {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog {
+    transition: none;
+    transform: none;
+  }
+}

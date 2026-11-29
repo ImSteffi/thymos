@@ -1,34 +1,170 @@
 {
   "meta": {
-    "title": "Thymos — Software that ships",
-    "description": "Thymos is a senior product studio in Estonia building web, desktop, and mobile software end to end."
+    "title": "Thymos — Reality intelligence: 3D & 4D capture, GPU processing and AI automation",
+    "description": "From scan to decision: GPU-powered 3D and 4D reality capture, scan processing on PyTorch and CUDA, AI automation and custom software. Based in Estonia, working across the EU."
   },
   "brand": {
     "name": "Thymos",
     "email": "hello@thymos.ee"
   },
   "nav": {
-    "emailCopied": "Copied",
-    "copyEmail": "Copy {email}",
-    "emailCopiedAria": "Email copied",
     "langLabel": "Language",
     "langEn": "English",
-    "langEt": "Estonian"
+    "langEt": "Estonian",
+    "linkedin": "LinkedIn"
   },
   "hero": {
     "ariaLabel": "Hero",
     "partnersLabel": "Trusted partners",
     "partnersAria": "Trusted partners",
-    "titleBefore": "We solve your",
-    "titleHighlight": "software",
-    "titleAfter": "problems",
+    "titles": {
+      "1": {
+        "before": "",
+        "highlight": "3D & 4D",
+        "after": " solutions for the real world"
+      },
+      "2": {
+        "before": "Admin work, ",
+        "highlight": "AI automated",
+        "after": ""
+      },
+      "3": {
+        "before": "",
+        "highlight": "GPU-accelerated",
+        "after": " processing solutions"
+      },
+      "4": {
+        "before": "",
+        "highlight": "AI Factory",
+        "after": " pipeline solutions"
+      }
+    },
+    "sub": "Reality intelligence: GPU-powered 3D and 4D capture that turns scans into answers, plus AI automation and custom software. One person from the first call to the finished result.",
     "cta": "Book a free call",
-    "fastTitle": "Fast service",
-    "fastLine1": "We deliver working software every week",
-    "fastLine2": "We reply within 1-4 hours. Always.",
-    "freeTitle": "Free",
-    "freeBody": "A scoping call, then a clear plan — no commitment.",
-    "buildsTitle": "we build"
+    "speed": {
+      "kicker": "Speed",
+      "big": "1 week",
+      "label": "to the first working version"
+    },
+    "call": {
+      "kicker": "Free call",
+      "big": "15 min",
+      "label": "and you know if it can be done"
+    },
+    "aboutTitle": "How we work",
+    "steps": {
+      "step1": {
+        "title": "Call",
+        "body": "15 minutes. You tell me what you need: a scan, a pipeline or a job your team does by hand."
+      },
+      "step2": {
+        "title": "Plan",
+        "body": "You get a written plan: what I will build, how long it takes and what it costs."
+      },
+      "step3": {
+        "title": "Build",
+        "body": "A working version in week one, then a new one every week. You test each one."
+      }
+    },
+    "aboutBody": "You talk directly to the person building it. Replies within 1 to 4 hours, and a new version to test every week.",
+    "services": {
+      "title": "Services",
+      "threeD": {
+        "title": "3D & 4D",
+        "body": "Spaces, buildings and people in 3D, processed on my own GPU.",
+        "link": "All services"
+      },
+      "software": {
+        "title": "Software",
+        "body": "Websites, web apps and internal tools, built end to end.",
+        "link": "See my work"
+      },
+      "automation": {
+        "title": "Automation",
+        "body": "AI that takes repeated, manual work off your team.",
+        "link": "See examples"
+      }
+    }
+  },
+  "services": {
+    "kicker": "What I offer",
+    "titleBefore": "Five things I build,",
+    "titleHighlight": "end to end",
+    "sub": "From a LiDAR scan of a building to a GPU pipeline on your own server. Each service links to real work.",
+    "cta": "Ask about yours",
+    "tagsLabel": "Tools",
+    "capture": {
+      "kicker": "3D",
+      "title": "Reality capture",
+      "point1": "On-site LiDAR and camera scans of rooms, buildings and sites",
+      "point2": "Walkable 3D on your website, in any browser",
+      "point3": "Measurable digital twins and floor plans",
+      "proof": "See a live scan"
+    },
+    "humans": {
+      "kicker": "4D",
+      "title": "Digital humans",
+      "point1": "An animated 3D person from one phone video",
+      "point2": "Their motion replayed, viewable from any angle",
+      "point3": "Web viewer, plus USDZ for iPhone and Vision Pro AR",
+      "proof": "See the project"
+    },
+    "gpu": {
+      "kicker": "GPU",
+      "title": "Scan & GPU processing",
+      "point1": "Clean up, align and convert your existing scans",
+      "point2": "Custom GPU pipelines built on PyTorch and CUDA",
+      "point3": "Runs on my GPU, an EU cloud or your own server",
+      "proof": "See what I've built",
+      "dialog": {
+        "close": "Close",
+        "intro": "Two GPU pipelines I've built: one turns photos and scans into walkable 3D, the other turns photos and video into animated 3D people.",
+        "enhancer": {
+          "title": "Local3DGS",
+          "body": "My in-house GPU pipeline (PyTorch, CUDA, gsplat) turns photos, and LiDAR scans when there are any, into walkable 3D Gaussian splats. It saves about 2,000 € a year in software licences and about 5 € per 3D tour in cloud processing.",
+          "point1": "Places each photo inside the scan on its own: 71 of 76 photos, a median 1.2 cm from the LiDAR surface.",
+          "point2": "Sharper on photos it never trained on: image quality up from 17.7 to 21.5 dB (PSNR).",
+          "point3": "Keeps the splats on the scanned surface: almost no floaters, and walls 3 mm thick instead of 13 mm.",
+          "point4": "Areas no photo saw keep their scanned shape and colour, so no holes appear.",
+          "point5": "About 14 minutes from scan and photos to a finished splat."
+        },
+        "humans": {
+          "title": "3D people in batches",
+          "body": "For Drillin I built the pipeline behind Video to 3D person.",
+          "point1": "300 3D people from four photos each, in under 23 minutes with no errors: about 4.5 seconds per person.",
+          "point2": "A dance from one video put on a new person in about 3 minutes, as a 152,363-splat model.",
+          "point3": "Exports to USDZ, which passes ARKit's checks, and to a splat pack for RealityKit."
+        },
+        "method": {
+          "title": "How I work",
+          "point1": "Every change is measured on the same held-out photos, logged, then kept or dropped.",
+          "point2": "Synthetic test rooms with known answers catch maths bugs before real data arrives.",
+          "point3": "Only code and model weights whose licences allow commercial use."
+        },
+        "note": "Built for NVIDIA Blackwell with PyTorch, CUDA and gsplat."
+      }
+    },
+    "automation": {
+      "kicker": "AI",
+      "title": "AI automation",
+      "point1": "Invoices and documents that enter themselves",
+      "point2": "Inbox replies and quotes drafted for you",
+      "point3": "An assistant that answers from your own documents",
+      "proof": "See examples"
+    },
+    "software": {
+      "kicker": "Software",
+      "title": "Custom software",
+      "point1": "Websites and web apps, from design to launch",
+      "point2": "Internal tools where off-the-shelf software doesn't fit",
+      "point3": "APIs, webhooks and integrations between your systems",
+      "proof": "See my work"
+    },
+    "building": {
+      "kicker": "Now building",
+      "title": "From two scans to an answer",
+      "body": "Scan the same space twice and get back what changed, by how much, and what comes next. Built for NVIDIA Blackwell GPUs first, then for EU AI Factories (NVIDIA and AMD). Results will be published here."
+    }
   },
   "partners": {
     "web_expert": "Web Expert",
@@ -45,6 +181,291 @@
     "mobile-desktop-applications": "Mobile/Desktop App",
     "custom-software": "Other"
   },
+  "examples": {
+    "ariaLabel": "Examples of what I build",
+    "kicker": "What I build",
+    "titleBefore": "Four jobs your team should",
+    "titleHighlight": "stop doing by hand",
+    "sub": "These are the most common ones. If your team repeats something every week, I can probably make it run on its own.",
+    "cta": "Tell me yours →",
+    "documents": {
+      "kicker": "Documents",
+      "before": "Invoices typed in by hand",
+      "after": "Invoices that enter themselves",
+      "how": "Reads PDFs and emails and fills in your accounting or ERP system. A person only approves."
+    },
+    "inbox": {
+      "kicker": "Inbox",
+      "before": "Every inquiry answered from scratch",
+      "after": "Replies drafted before you open the inbox",
+      "how": "Sorts incoming mail, drafts the answer and the quote, and sends it to the right person."
+    },
+    "knowledge": {
+      "kicker": "Knowledge",
+      "before": "“Ask Mart, he knows”",
+      "after": "Answers from your own documents",
+      "how": "An internal assistant that searches your manuals, contracts and past projects."
+    },
+    "systems": {
+      "kicker": "Systems",
+      "before": "Copying between Excel and three systems",
+      "after": "Tools that talk to each other",
+      "how": "Data moves between your systems on its own. The weekly report writes itself."
+    }
+  },
+  "work": {
+    "ariaLabel": "Work and contact",
+    "open": "View",
+    "close": "Close",
+    "visit": "Open the site",
+    "tenzo": {
+      "kicker": "My product",
+      "title": "Tenzo / Shap3D",
+      "line": "3D property tours, live in two markets from one codebase.",
+      "problem": "Buyers walk through properties in the browser as 3D tours instead of clicking through 360° photos.",
+      "solution": "I built the 3D tour product end to end and launched it in two markets, as Tenzo and Shap3D, from one codebase. One tour is below — walk through it."
+    },
+    "platform": {
+      "kicker": "My product · SaaS",
+      "title": "3D Platform",
+      "line": "Clients generate and host their own 3D tours. Idea to production in 2 weeks.",
+      "problem": "Property owners and venues want 3D tours they can share as a link, an embed or a viewer of their own, without learning 3D software.",
+      "solution": "I built the platform from idea to production in 2 weeks. Clients use it to generate and host their 3D tours."
+    },
+    "district": {
+      "kicker": "3D sales site",
+      "title": "3D district explorer",
+      "line": "A 150-building district. Buyers pick an apartment and walk through it before it's built.",
+      "problem": "A residential developer is building a district of about 150 buildings. Buyers had to imagine the homes from drawings.",
+      "solution": "I built an interactive 3D sales site for it. Buyers pick a building and an apartment and walk through it online before it is built."
+    },
+    "avatar": {
+      "kicker": "Drillin · 3D & AI",
+      "title": "Video to 3D person",
+      "line": "One phone video in, an animated 3D person out.",
+      "intro": "For Drillin I built a 4D digital-human pipeline that turns an ordinary video into an animated 3D person who replays the recorded movement, for iOS (RealityKit) and the web. No existing tool did this, so the pipeline combines several research methods. The avatars ship as 4D Gaussian-splat characters in Drillin's iOS augmented-reality app.",
+      "motion": {
+        "title": "Video → 4D movement",
+        "body": "The pipeline finds the dancer's 3D pose in every frame, 30 times a second, and turns it into a moving skeleton: the 4D movement. No studio, markers or extra cameras."
+      },
+      "skin": {
+        "title": "4 images → 3DGS skin",
+        "body": "Four photos of a person, from the front, back and both sides, become a 3D Gaussian splat (3DGS) model of them. One skin takes about 4.5 seconds on one GPU. I built about 300 of them in one batch.",
+        "mediaAlt": "The four photos of a person, from the side, front and back, that the 3D skin was made from"
+      },
+      "result": {
+        "title": "Skin applied to the 4D movement",
+        "body": "The skin is rigged to the skeleton and replays the dance from the video, and you can view it from any angle. It plays in my own WebGL viewer in the browser and exports to USDZ for AR on iPhone and Vision Pro.",
+        "mediaAlt": "The 3D person made from the four photos, shown in six poses from the dance"
+      },
+      "note": "Built with PyTorch and CUDA for NVIDIA Blackwell pipelines. I compiled the CUDA extensions for Blackwell myself, so the pipeline runs on Blackwell machines."
+    },
+    "drillin": {
+      "kicker": "AI marketing automation",
+      "title": "Drillin",
+      "line": "An AI outbound sales system that brought in tens of sales meetings.",
+      "problem": "Drillin builds AI agents and apps for enterprises and scaleups. They needed a steady flow of sales meetings with the right companies.",
+      "solution": "From May to August 2026 I built their AI-driven outbound sales system: Google Workspace and DNS (SPF, DKIM, DMARC) for every sending domain, email templates, and LLM agents on the Claude and OpenAI APIs and Instantly that send outbound emails, reply, book meetings and draft quotes. It brought in tens of sales meetings."
+    },
+    "webexpert": {
+      "kicker": "Product, AI & frontend",
+      "title": "Web Expert",
+      "line": "Product & AI engineer on a new AI SaaS. Before that, frontend of a large enterprise site.",
+      "saas": {
+        "title": "AI SaaS product (under NDA) · Product & AI Engineer",
+        "body": "Since November 2026 I define the product concept and user flow of a new AI-powered SaaS product for small and medium-sized businesses. I built a working AI prototype for the company's leadership."
+      },
+      "enterprise": {
+        "title": "Large enterprise client · Frontend Developer",
+        "body": "May to July 2026, in an agency team with a project manager and analyst, an architect and a backend developer. We rebuilt the client's bilingual public website on a headless stack (Prismic CMS, Next.js, Node) to replace Drupal. I owned the entire frontend and delivered it on time.",
+        "point1": "Rebuilt the existing design one to one and made every page section editable in the CMS.",
+        "point2": "Server-rendered pages that rebuild automatically when content changes, optimised images and SEO fields for each page type.",
+        "point3": "The client's live market data: price blocks and live maps that refresh in the browser.",
+        "point4": "Forms and newsletter signup with reCAPTCHA, cookie consent and Google Analytics, each taken from the analyst's specification through functional testing to the client's acceptance testing."
+      }
+    },
+    "lawfirm": {
+      "kicker": "Full-stack & Blockchain",
+      "title": "Unified Global Services",
+      "line": "Five event sites and a blockchain backup system. Next.js, React, PostgreSQL, Motoko.",
+      "websites": {
+        "title": "Event websites",
+        "body": "Unified Global Services, a law firm in Sydney, needed websites for events around Australia. As the sole developer, working directly with the client, I built five event sites from concept to launch with Next.js, React and PostgreSQL, hosted on Vercel and Oracle Cloud. Every registered attendee gets scheduled weekly emails through Mailgun."
+      },
+      "backup": {
+        "title": "Backup system",
+        "body": "Their own systems kept going down, and their backups went down with them. I proposed a backup system on the Internet Computer blockchain, so there's no single server that can take it down. Files are encrypted on the user's device with AES-256-GCM, split into chunks and spread across five storage nodes. Staff log in with Internet Identity, and only approved people get the key.",
+        "imageAlt": "Illustration of a desktop backup app uploading encrypted files to five storage nodes",
+        "imageCaption": "Illustration, not a screenshot of the real app.",
+        "codeNote": "The code on GitHub is an earlier version I made as a hobby, before this project. It's outdated and unfinished.",
+        "codeLink": "View the early version"
+      }
+    },
+    "earlier": {
+      "kicker": "Earlier work",
+      "title": "Limegrow & NewWebTec",
+      "line": "A digital-code store built end to end, and frontend work in Germany.",
+      "limegrow": {
+        "title": "Limegrow · Full-Stack Developer (Internship), 2023",
+        "body": "I built the first end-to-end working version of a platform for selling digital product codes; the team then took it into testing and further development. Customer accounts with roles, automatic code delivery by email with delivery tracking, live stock tracking and fraud checks on orders."
+      },
+      "newwebtec": {
+        "title": "NewWebTec, Jena · Frontend Developer (Internship), 2022",
+        "body": "Responsive websites and reusable UI components, built in an international team."
+      }
+    }
+  },
+  "threeD": {
+    "metaTitle": "3D services",
+    "metaDescription": "3D point clouds and Gaussian splats from PortalCam LiDAR scans and DJI drone capture, 3D tours from photos and architect's drawings, plus GPU processing of existing scans. Based in Estonia.",
+    "hero": {
+      "kicker": "3D services",
+      "titleBefore": "Point clouds and",
+      "titleHighlight": "walkable 3D",
+      "sub": "I scan buildings, sites and rooms with a PortalCam and a DJI drone, and build 3D tours from photos and architect's drawings. Point clouds for engineers, 3D in the browser for everyone else.",
+      "cta": "Tell me what you want in 3D"
+    },
+    "outputs": {
+      "kicker": "What you get",
+      "title": "Two kinds of 3D from one capture",
+      "sub": "Most jobs need both: exact data for the people who design and build, and a view anyone can open.",
+      "points": {
+        "title": "3D point clouds",
+        "body": "Millions of points on the real surfaces. Opens in CAD, BIM and GIS tools.",
+        "point1": "E57 and LAS files",
+        "point2": "Meshes (OBJ) and orthophotos",
+        "point3": "Cleaned and aligned, ready for your team"
+      },
+      "splats": {
+        "title": "3D Gaussian splats",
+        "body": "Photo-real 3D that runs in any browser, on phones too. Nothing to install.",
+        "point1": "Walk or fly through it from a link",
+        "point2": "Embed it on your website",
+        "point3": "Share it with clients, investors and the bank"
+      },
+      "note": "This is not a land survey. When you need survey-grade coordinates, I work with a licensed surveyor."
+    },
+    "methods": {
+      "kicker": "How I capture",
+      "title": "Four ways to get your 3D",
+      "sub": "Pick by what you need to show and how exact it has to be.",
+      "youGet": "You get",
+      "portalcam": {
+        "tag": "LiDAR and cameras, from the ground",
+        "title": "PortalCam scanning",
+        "body": "A handheld XGRIDS PortalCam records LiDAR and photos at the same time while I walk through the building. You get a point cloud and a photo-real 3D model of the same space.",
+        "point1": "Interiors, stairwells and technical rooms",
+        "point2": "Facades, courtyards and streets",
+        "point3": "Heritage sites and excavations",
+        "get": "Point cloud, mesh and a 3D splat in the browser"
+      },
+      "drone": {
+        "tag": "DJI drone with a 4K camera, from the air",
+        "title": "Drone capture & inspection",
+        "body": "Hundreds of overlapping photos from the air become a 3D model of the roof, the facades and the whole site. You see what nobody can reach from the ground.",
+        "point1": "Roofs and facades from above",
+        "point2": "Construction progress, month by month",
+        "point3": "Land, yards and whole sites",
+        "get": "Orthophoto, 3D model, point cloud and a 3D splat"
+      },
+      "photos": {
+        "tag": "Photos and AI",
+        "title": "3D tours from photos",
+        "body": "Ordinary photos of a space become a 3D tour you can walk through. The fastest way to show a space, made for selling and renting, not for exact dimensions.",
+        "point1": "Apartments and houses for sale or rent",
+        "point2": "Offices, shops and venues",
+        "point3": "Ready in days, not weeks",
+        "get": "A 3D tour link and a floor plan"
+      },
+      "drawings": {
+        "tag": "Before it is built",
+        "title": "3D tours from architect's drawings",
+        "body": "From your architect's plans, CAD or BIM files I build a 3D tour of the building before construction starts. Buyers and investors walk through rooms that don't exist yet.",
+        "point1": "New developments for pre-sale",
+        "point2": "Renovations, before and after",
+        "point3": "Checking a layout before it is built",
+        "get": "A 3D tour link for your website and sales"
+      }
+    },
+    "example": {
+      "kicker": "Example: 3D tour from photos",
+      "title": "56 photos, one walkable apartment",
+      "sub": "56 ordinary photos of an apartment went in. A 3D tour you can walk through and a floor plan came out.",
+      "inputKicker": "Input",
+      "inputCaption": "4 of the 56 photos",
+      "photoAlt": "Apartment photo used for the 3D tour",
+      "outputKicker": "Output",
+      "floorplanAlt": "Floor plan of the apartment with the camera positions marked",
+      "point1": "A 3D tour that runs in any browser",
+      "point2": "Walk through it with WASD and the mouse",
+      "point3": "A floor plan with the camera positions marked",
+      "cta": "Open the 3D tour ↗"
+    },
+    "uses": {
+      "kicker": "Who it's for",
+      "title": "Where 3D pays for itself",
+      "before": {
+        "title": "Condition before construction",
+        "body": "A 3D record of the site and the neighbouring buildings before work starts. When someone claims a new crack, you have the proof."
+      },
+      "progress": {
+        "title": "Construction progress",
+        "body": "The site from the air every month. Owners, investors and the bank see progress without driving there."
+      },
+      "heritage": {
+        "title": "Heritage & excavations",
+        "body": "Excavations and listed buildings documented in 3D, faster than drawing by hand."
+      },
+      "sales": {
+        "title": "Sales & rental tours",
+        "body": "Buyers walk through the home or the new development before they visit."
+      }
+    },
+    "process": {
+      "kicker": "Scan processing",
+      "title": "Already have scans? I process them",
+      "sub": "Raw scans are rarely ready to use. I run them through my own GPU pipelines, built on PyTorch and CUDA, and hand back something your team can work with.",
+      "clean": {
+        "title": "Clean up",
+        "body": "Fix what the scanner got wrong.",
+        "point1": "Remove floaters, noise and blur",
+        "point2": "Even out exposure and colour",
+        "point3": "Join and align several scans into one"
+      },
+      "convert": {
+        "title": "Convert",
+        "body": "Get the scan into the tools you already use.",
+        "point1": "Gaussian splats for the web (PLY, SPZ)",
+        "point2": "Point clouds and meshes for BIM and CAD",
+        "point3": "OpenUSD for 3D and simulation tools"
+      },
+      "compute": {
+        "title": "Where it runs",
+        "body": "You decide where your data is processed.",
+        "point1": "On my GPU workstation in Estonia",
+        "point2": "On a GPU cloud inside the EU",
+        "point3": "On your own server, if the data can't leave the building"
+      }
+    },
+    "steps": {
+      "kicker": "How it works",
+      "title": "Three steps",
+      "step1": {
+        "title": "Call",
+        "body": "15 minutes. You tell me what you want in 3D and where it will be used."
+      },
+      "step2": {
+        "title": "Capture",
+        "body": "I come on site with the PortalCam or the drone, or work from your photos and drawings."
+      },
+      "step3": {
+        "title": "Deliver",
+        "body": "You get the point cloud and files for your team, and a 3D link for everyone else. I change what you want changed."
+      }
+    },
+    "contactAria": "Ask about 3D",
+    "contactTitle": "What do you want in 3D?"
+  },
   "inquiry": {
     "eyebrow": "START WITH A FREE, 15-MINUTE CALL",
     "title": "What's the problem you're trying to solve?",
@@ -52,6 +473,12 @@
     "email": "Work email",
     "projectType": "Project type",
     "projectSelect": "Select one",
+    "types": {
+      "website": "Website",
+      "internal-tool": "Internal tool",
+      "scan": "3D",
+      "other": "Other"
+    },
     "phone": "Phone",
     "optional": "(optional)",
     "message": "Describe the problem",
@@ -149,5 +576,102 @@
     "imgInteriorAlt": "Bright apartment living room with soft morning light",
     "imgFacadeAlt": "Modern townhouse facade in soft daylight",
     "imgDetailAlt": "Quiet hallway with pale wood and soft shadow"
+  },
+  "home2": {
+    "nav": {
+      "work": "Work",
+      "now": "Now",
+      "services": "Services",
+      "about": "About",
+      "cta": "Book a free call"
+    },
+    "hero": {
+      "kicker": "Steven Kristjan Rekand · Founder of Thymos",
+      "sub": "AI engineer and generalist with 5 years of building software. I work directly with you, from the first call to production.",
+      "secondary": "See my work",
+      "imageLabel": "A real apartment, scanned into walkable 3D",
+      "replyTitle": "Replies within 1–4 hours",
+      "replyBody": "You talk to the person who builds it."
+    },
+    "stats": {
+      "s1": {
+        "big": "5 years",
+        "label": "building software for clients and my own products"
+      },
+      "s2": {
+        "big": "300",
+        "label": "3D people built from photos in under 23 minutes"
+      },
+      "s3": {
+        "big": "150",
+        "label": "buildings in one interactive 3D sales site"
+      },
+      "s4": {
+        "big": "2 weeks",
+        "label": "from idea to production for my 3D tour platform"
+      }
+    },
+    "partners": "Worked with",
+    "now": {
+      "kicker": "Now",
+      "title": "What I'm building right now",
+      "sub": "Live work, not plans. This is where my weeks go.",
+      "since": "Since",
+      "items": {
+        "webexpert": {
+          "org": "Web Expert",
+          "role": "Product & AI Engineer",
+          "body": "A new AI-powered SaaS product for small and medium-sized businesses (under NDA). I define the product and user flow and built the AI prototype for leadership.",
+          "since": "Nov 2026"
+        },
+        "drillin": {
+          "org": "Drillin",
+          "role": "AI & 3D Engineer",
+          "body": "4D digital humans: ordinary video in, animated avatars out, shipped as Gaussian-splat characters in Drillin's iOS AR app.",
+          "since": "Nov 2026"
+        },
+        "thymos": {
+          "org": "Thymos",
+          "role": "Founder",
+          "body": "Tenzo / Shap3D 3D tours in two markets, and the 3D Platform where clients generate and host their own tours.",
+          "since": "May 2026"
+        },
+        "local3dgs": {
+          "org": "Local3DGS",
+          "role": "In-house GPU pipeline",
+          "body": "Photos and LiDAR scans in, walkable 3D Gaussian splats out. Saves about 2,000 € a year in licences and 5 € per tour.",
+          "since": "2026"
+        }
+      }
+    },
+    "work": {
+      "kicker": "Selected work",
+      "title": "Work that shipped",
+      "sub": "Tap any project to read what the problem was and what I built.",
+      "more": "Read more"
+    },
+    "services": {
+      "kicker": "Services",
+      "title": "What I can build for you",
+      "sub": "Each one links to work I've already done.",
+      "more": "See the proof"
+    },
+    "process": {
+      "kicker": "How I work",
+      "title": "Three steps, no surprises"
+    },
+    "about": {
+      "kicker": "About",
+      "title": "One person, from the first call to production",
+      "body": "AI engineer and generalist with 5 years of experience: web platforms, LLM agent workflows and automations, 3D/4D and GPU pipelines. I write the specs and tests, direct AI coding agents and review their output, so you get senior work at the speed of a small team.",
+      "photoAlt": "Steven Kristjan Rekand, founder of Thymos",
+      "linkedin": "LinkedIn profile"
+    },
+    "contact": {
+      "kicker": "Contact",
+      "title": "Tell me what you need built",
+      "body": "A free 15-minute call. You'll know right away if it can be done, how long it takes and what it costs."
+    },
+    "footer": "Thymos OÜ · Tallinn / Tartu, Estonia"
   }
 }

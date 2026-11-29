@@ -38,11 +38,13 @@ function shapeStick(raw: Vector, ceiling: number): Vector {
 export default function SplatStage({
   splat,
   eager = false,
+  compact = false,
   onReadyChange,
   releaseAlign = "center",
 }: {
   splat: Splat;
   eager?: boolean;
+  compact?: boolean;
   onReadyChange?: (ready: boolean) => void;
   releaseAlign?: "left" | "right" | "center";
 }) {
@@ -261,7 +263,11 @@ export default function SplatStage({
     return () => window.removeEventListener("keydown", onKey);
   }, [isActive, isFull, setDesktopActive]);
 
-  const cellClass = [styles.cell, isFull ? styles.cellFull : ""]
+  const cellClass = [
+    styles.cell,
+    compact && !isFull ? styles.cellCompact : "",
+    isFull ? styles.cellFull : "",
+  ]
     .filter(Boolean)
     .join(" ");
 

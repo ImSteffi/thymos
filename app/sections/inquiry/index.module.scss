@@ -4,41 +4,36 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  min-height: 100svh;
-  padding: clamp(2rem, 6vw, 4rem) clamp(1.5rem, 5vw, 4rem);
-  background: $paper;
-  border-top: 1px solid $sand;
-
-  @media (min-width: 640px) {
-    justify-content: center;
-  }
+  height: 100%;
+  min-height: 0;
+  padding: clamp(1.05rem, 1.6vw, 1.45rem);
+  overflow: auto;
+  border: 1px solid $sand;
+  border-radius: $radius;
+  background: $card;
 }
 
 .header {
-  max-width: 34rem;
-  margin: 0 auto clamp(1.75rem, 3vw, 2.5rem);
-  text-align: center;
+  margin-bottom: 0.85rem;
 }
 
 .eyebrow {
-  display: inline-block;
-  margin-bottom: 1rem;
-  font-size: 0.76rem;
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: $blue;
 }
 
 .title {
-  margin-bottom: 0.85rem;
   color: $ink;
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(2rem, 4.5vw, 3.1rem);
-  font-weight: 900;
-  letter-spacing: -0.035em;
-  line-height: 1.02;
+  font-size: clamp(1.45rem, 2.1vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
 }
 
 .support {
@@ -48,32 +43,24 @@
 }
 
 .form {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.15rem;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.65rem;
   width: 100%;
-  max-width: 38rem;
-  margin: 0 auto;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-  border: 1px solid $sand;
-  border-radius: $radius;
-  background: $card;
-
-  @media (min-width: 640px) {
-    grid-template-columns: 1fr 1fr;
-  }
+  min-height: 0;
+  margin: 0;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.3rem;
 }
 
-.fieldFull {
-  @media (min-width: 640px) {
-    grid-column: 1 / -1;
-  }
+.fieldGrow {
+  flex: 1;
+  min-height: 0;
 }
 
 .label {
@@ -87,8 +74,8 @@
 .select,
 .textarea {
   width: 100%;
-  min-height: 2.85rem;
-  padding: 0.7rem 0.9rem;
+  min-height: 2.45rem;
+  padding: 0.5rem 0.75rem;
   border: 1px solid $sand;
   border-radius: $radius-sm;
   background: $white;
@@ -134,8 +121,8 @@
 
   :global(.iti__tel-input) {
     width: 100%;
-    min-height: 2.85rem;
-    padding: 0.7rem 0.9rem;
+    min-height: 2.45rem;
+    padding: 0.5rem 0.75rem;
     border: 1px solid $sand;
     border-radius: $radius-sm;
     background: $white;
@@ -169,7 +156,8 @@
 }
 
 .textarea {
-  min-height: 7rem;
+  flex: 1;
+  min-height: 4.25rem;
   resize: none;
 }
 
@@ -184,12 +172,9 @@
 .actions {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-
-  @media (min-width: 640px) {
-    grid-column: 1 / -1;
-  }
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-top: 0.15rem;
 }
 
 .submit {

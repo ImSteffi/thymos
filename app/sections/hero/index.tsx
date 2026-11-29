@@ -1,10 +1,8 @@
 "use client";
 
-import Link from "next/link";
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 
 import { useLocale } from "@/components/LocaleProvider";
-import { BUILD_SLUGS } from "@/lib/builds";
 
 import styles from "./index.module.scss";
 
@@ -24,21 +22,31 @@ const PARTNER_FILES: Record<(typeof PARTNER_IDS)[number], string> = {
   limegrow: "/icons/limegrow.png",
 };
 
+// Headline lines, all shown at once (copy in hero.titles.<n>).
+const TITLES = [1, 2, 3, 4] as const;
+
+const STEPS = [
+  { id: "step1", stat: "call" },
+  { id: "step2", stat: null },
+  { id: "step3", stat: "speed" },
+] as const;
+
+const SERVICES = [
+  { id: "threeD", href: "#services", tags: ["LiDAR", "Gaussian Splatting", "CUDA"] },
+  { id: "automation", href: "#examples", tags: ["LLMs", "Document AI", "Integrations"] },
+  { id: "software", href: "#inquiry", tags: ["Next.js", "React", "TypeScript"] },
+] as const;
+
 export default function Hero() {
   const { locale, setLocale, t } = useLocale();
-  const [copied, setCopied] = useState(false);
   const [openPartner, setOpenPartner] = useState<string | null>(null);
 
-  const email = t("brand.email");
-
-  async function copyEmail() {
-    try {
-      await navigator.clipboard.writeText(email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      // Clipboard can fail without permission; keep silent UX.
-    }
+  function scrollTo(event: MouseEvent<HTMLAnchorElement>, id: string) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   }
 
   function togglePartner(id: string) {
@@ -49,20 +57,16 @@ export default function Hero() {
   return (
     <section id="hero" className={styles.hero} aria-label={t("hero.ariaLabel")}>
       <header className={styles.mast}>
+        <a
+          className={styles.mastLink}
+          href="https://www.linkedin.com/in/steven-kristjan-rekand"
+          target="_blank"
+          rel="noreferrer"
+        >
+          {t("nav.linkedin")}
+        </a>
         <div className={styles.mastCenter}>
           <strong className={styles.brand}>{t("brand.name")}</strong>
-          <button
-            type="button"
-            className={styles.mailto}
-            onClick={copyEmail}
-            aria-label={
-              copied
-                ? t("nav.emailCopiedAria")
-                : t("nav.copyEmail", { email })
-            }
-          >
-            {copied ? t("nav.emailCopied") : email}
-          </button>
         </div>
 
         <div className={styles.lang} role="group" aria-label={t("nav.langLabel")}>
@@ -141,35 +145,64 @@ export default function Hero() {
               })}
             </ul>
           </div>
-          <h1 className={styles.title}>
-            {t("hero.titleBefore")}{" "}
-            <span className={styles.emphasis}>{t("hero.titleHighlight")}</span>{" "}
-            {t("hero.titleAfter")}
-          </h1>
-          <a className={styles.cta} href="#inquiry">
+          <div className={styles.headline}>
+            <h1 className={styles.title}>
+              {TITLES.map((n) => (
+                <span key={n} className={styles.titleLine}>
+                  {t(`hero.titles.${n}.before`)}
+                  <span className={styles.emphasis}>{t(`hero.titles.${n}.highlight`)}</span>
+                  {t(`hero.titles.${n}.after`)}
+                </span>
+              ))}
+            </h1>
+            <p className={styles.sub}>{t("hero.sub")}</p>
+          </div>
+          <a className={styles.cta} href="#inquiry" onClick={(event) => scrollTo(event, "inquiry")}>
             <span className={styles.ctaLabel}>{t("hero.cta")}</span>
           </a>
         </div>
 
-        <div className={`${styles.cell} ${styles.value}`}>
-          <div className={styles.big}>{t("hero.fastTitle")}</div>
-          <p className={styles.lbl}>{t("hero.fastLine1")}</p>
-          <p className={styles.lbl}>{t("hero.fastLine2")}</p>
+        <div className={`${styles.cell} ${styles.about}`}>
+          <h2 className={styles.aboutTitle}>{t("hero.aboutTitle")}</h2>
+          <ol className={styles.steps}>
+            {STEPS.map(({ id, stat }) => (
+              <li key={id} className={styles.step}>
+                <h3 className={styles.stepTitle}>{t(`hero.steps.${id}.title`)}</h3>
+                <p className={styles.stepBody}>{t(`hero.steps.${id}.body`)}</p>
+                {stat ? (
+                  <div className={`${styles.chip} ${stat === "call" ? styles.chipAccent : ""}`}>
+                    <span className={styles.chipKicker}>{t(`hero.${stat}.kicker`)}</span>
+                    <span className={styles.chipBig}>{t(`hero.${stat}.big`)}</span>
+                    <span className={styles.chipLabel}>{t(`hero.${stat}.label`)}</span>
+                  </div>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+          <p className={styles.aboutBody}>{t("hero.aboutBody")}</p>
         </div>
 
-        <div className={`${styles.cell} ${styles.accent}`}>
-          <div className={styles.big}>{t("hero.freeTitle")}</div>
-          <p className={styles.lbl}>{t("hero.freeBody")}</p>
-        </div>
-
-        <div className={`${styles.cell} ${styles.stack}`}>
-          <h2 className={styles.stackTitle}>{t("hero.buildsTitle")}</h2>
-          <ul className={styles.projects}>
-            {BUILD_SLUGS.map((slug) => (
-              <li key={slug} className={styles.project}>
-                <Link href={`/${slug}`} className={styles.projectLink}>
-                  <span className={styles.projectTitle}>{t(`builds.${slug}`)}</span>
-                </Link>
+        <div className={`${styles.cell} ${styles.services}`}>
+          <h2 className={styles.aboutTitle}>{t("hero.services.title")}</h2>
+          <ul className={styles.serviceList}>
+            {SERVICES.map(({ id, href, tags }) => (
+              <li key={id}>
+                <a
+                  className={styles.service}
+                  href={href}
+                  onClick={href.startsWith("#") ? (event) => scrollTo(event, href.slice(1)) : undefined}
+                >
+                  <span className={styles.serviceTitle}>{t(`hero.services.${id}.title`)}</span>
+                  <span className={styles.serviceBody}>{t(`hero.services.${id}.body`)}</span>
+                  <span className={styles.serviceTags}>
+                    {tags.map((tag) => (
+                      <span key={tag} className={styles.serviceTag}>
+                        {tag}
+                      </span>
+                    ))}
+                  </span>
+                  <span className={styles.serviceLink}>{t(`hero.services.${id}.link`)} →</span>
+                </a>
               </li>
             ))}
           </ul>

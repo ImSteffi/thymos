@@ -1,34 +1,170 @@
 {
   "meta": {
-    "title": "Thymos — Tarkvara, mis jõuab kohale",
-    "description": "Thymos on Eesti tootestuudio, mis ehitab veebi-, töölaua- ja mobiilitarkvara otsast lõpuni."
+    "title": "Thymos — Reality intelligence: 3D ja 4D skaneerimine, GPU-töötlus ja AI-automaatika",
+    "description": "Skännist otsuseni: GPU-põhine 3D ja 4D skaneerimine, skännide töötlus PyTorchi ja CUDA peal, AI-automaatika ja eritarkvara. Asume Eestis, töötame üle EL-i."
   },
   "brand": {
     "name": "Thymos",
     "email": "hello@thymos.ee"
   },
   "nav": {
-    "emailCopied": "Kopeeritud",
-    "copyEmail": "Kopeeri {email}",
-    "emailCopiedAria": "E-post kopeeritud",
     "langLabel": "Keel",
     "langEn": "Inglise keel",
-    "langEt": "Eesti keel"
+    "langEt": "Eesti keel",
+    "linkedin": "LinkedIn"
   },
   "hero": {
     "ariaLabel": "Avaleht",
     "partnersLabel": "Usaldusväärsed partnerid",
     "partnersAria": "Usaldusväärsed partnerid",
-    "titleBefore": "Me lahendame teie",
-    "titleHighlight": "tarkvara",
-    "titleAfter": "probleemid",
+    "titles": {
+      "1": {
+        "before": "",
+        "highlight": "3D ja 4D",
+        "after": " lahendused päris maailma jaoks"
+      },
+      "2": {
+        "before": "Haldustöö, ",
+        "highlight": "AI-ga automatiseeritud",
+        "after": ""
+      },
+      "3": {
+        "before": "",
+        "highlight": "GPU-kiirendatud",
+        "after": " töötluslahendused"
+      },
+      "4": {
+        "before": "",
+        "highlight": "AI Factory",
+        "after": " töövoo lahendused"
+      }
+    },
+    "sub": "Skännist otsuseni: GPU-põhine 3D ja 4D skaneerimine, mis annab vastused, ning AI-automaatika ja eritarkvara. Üks inimene esimesest kõnest valmis tulemuseni.",
     "cta": "Broneeri tasuta kõne",
-    "fastTitle": "Kiire teenus",
-    "fastLine1": "Tarnime töötavat tarkvara iga nädal",
-    "fastLine2": "Vastame 1–4 tunni jooksul. Alati.",
-    "freeTitle": "Tasuta",
-    "freeBody": "Tasuta kõne. Selge plaan. Ilma kohustusteta.",
-    "buildsTitle": "me ehitame"
+    "speed": {
+      "kicker": "Kiirus",
+      "big": "1 nädal",
+      "label": "esimese töötava versioonini"
+    },
+    "call": {
+      "kicker": "Tasuta kõne",
+      "big": "15 min",
+      "label": "ja teate, kas see on tehtav"
+    },
+    "aboutTitle": "Kuidas me töötame",
+    "steps": {
+      "step1": {
+        "title": "Kõne",
+        "body": "15 minutit. Kirjeldate, mida vajate: skänni, töövoogu või tööd, mida meeskond teeb käsitsi."
+      },
+      "step2": {
+        "title": "Plaan",
+        "body": "Saate kirjaliku plaani: mida ehitan, kui kaua see võtab ja mis see maksab."
+      },
+      "step3": {
+        "title": "Ehitus",
+        "body": "Esimesel nädalal töötav versioon, seejärel iga nädal uus. Testite igaüht ise."
+      }
+    },
+    "aboutBody": "Räägite otse inimesega, kes seda ehitab. Vastan 1 kuni 4 tunni jooksul ja iga nädal saate uue versiooni testimiseks.",
+    "services": {
+      "title": "Teenused",
+      "threeD": {
+        "title": "3D ja 4D",
+        "body": "Ruumid, hooned ja inimesed 3D-s, töödeldud minu oma GPU-l.",
+        "link": "Kõik teenused"
+      },
+      "software": {
+        "title": "Tarkvara",
+        "body": "Kodulehed, veebirakendused ja sisemised tööriistad algusest lõpuni.",
+        "link": "Vaata töid"
+      },
+      "automation": {
+        "title": "Automatiseerimine",
+        "body": "AI, mis võtab teie meeskonnalt korduva käsitöö.",
+        "link": "Vaata näiteid"
+      }
+    }
+  },
+  "services": {
+    "kicker": "Mida pakun",
+    "titleBefore": "Viis asja, mida ehitan",
+    "titleHighlight": "algusest lõpuni",
+    "sub": "Hoone LiDAR-skännist kuni GPU-töövooni teie enda serveris. Iga teenuse juures on link päris tööle.",
+    "cta": "Küsi oma mure kohta",
+    "tagsLabel": "Tööriistad",
+    "capture": {
+      "kicker": "3D",
+      "title": "3D-skaneerimine",
+      "point1": "Ruumide, hoonete ja objektide LiDAR- ja kaameraskännid kohapeal",
+      "point2": "Läbikõnnitav 3D teie kodulehel, igas brauseris",
+      "point3": "Mõõdetavad digitaalsed kaksikud ja põhiplaanid",
+      "proof": "Vaata päris skänni"
+    },
+    "humans": {
+      "kicker": "4D",
+      "title": "Digitaalsed inimesed",
+      "point1": "Liikuv 3D inimene ühest telefonivideost",
+      "point2": "Tema liikumine taasesitatud, vaadatav igast nurgast",
+      "point3": "Veebivaatur ning USDZ iPhone'i ja Vision Pro AR-i jaoks",
+      "proof": "Vaata projekti"
+    },
+    "gpu": {
+      "kicker": "GPU",
+      "title": "Skännide ja GPU-töötlus",
+      "point1": "Puhastan, joondan ja konverdin teie olemasolevad skännid",
+      "point2": "PyTorchi ja CUDA peal ehitatud GPU-töövood",
+      "point3": "Jookseb minu GPU-l, EL-i pilves või teie enda serveris",
+      "proof": "Vaata, mida olen ehitanud",
+      "dialog": {
+        "close": "Sulge",
+        "intro": "Kaks GPU-töövoogu, mille olen ehitanud: üks teeb fotodest ja skännidest läbikõnnitava 3D, teine teeb fotodest ja videost liikuvad 3D inimesed.",
+        "enhancer": {
+          "title": "Local3DGS",
+          "body": "Minu oma GPU-töövoog (PyTorch, CUDA, gsplat) teeb fotodest, ja kui on, siis ka LiDAR-skännidest, läbikõnnitavad 3D Gaussian splatid. See säästab umbes 2000 € aastas tarkvaralitsentsidelt ja umbes 5 € iga 3D-tuuri pilvetöötluselt.",
+          "point1": "Paigutab iga foto ise skänni sisse: 71 fotot 76-st, mediaanina 1,2 cm LiDAR-i pinnast.",
+          "point2": "Teravam ka fotodel, mille peal see ei treeninud: pildikvaliteet tõusis 17,7-lt 21,5 dB-le (PSNR).",
+          "point3": "Hoiab splatid skännitud pinnal: peaaegu ühtegi hõljuvat splatti ja seinad 3 mm paksud 13 mm asemel.",
+          "point4": "Kohad, mida ükski foto ei näinud, jäävad skännitud kuju ja värviga, nii et auke ei teki.",
+          "point5": "Skännist ja fotodest valmis splat'ini umbes 14 minutit."
+        },
+        "humans": {
+          "title": "3D inimesed partiidena",
+          "body": "Ehitasin Drillinile töövoo, millel põhineb „Videost 3D inimene“.",
+          "point1": "300 3D inimest, igaüks neljast fotost, alla 23 minutiga ja ilma vigadeta: umbes 4,5 sekundit inimese kohta.",
+          "point2": "Ühe video tants uue inimese peale umbes 3 minutiga, 152 363 splatist mudelina.",
+          "point3": "Ekspordib USDZ-iks, mis läbib ARKiti kontrollid, ja RealityKiti splat-paketiks."
+        },
+        "method": {
+          "title": "Kuidas töötan",
+          "point1": "Iga muudatust mõõdan samadel kõrvale jäetud fotodel, panen kirja ja siis jätan alles või loobun.",
+          "point2": "Sünteetilised testruumid teadaolevate vastustega püüavad matemaatikavead kinni enne päris andmeid.",
+          "point3": "Ainult kood ja mudelikaalud, mille litsents lubab ärilist kasutust."
+        },
+        "note": "Ehitatud NVIDIA Blackwelli jaoks PyTorchi, CUDA ja gsplat'iga."
+      }
+    },
+    "automation": {
+      "kicker": "AI",
+      "title": "AI-automaatika",
+      "point1": "Arved ja dokumendid, mis sisestavad end ise",
+      "point2": "Vastused ja hinnapakkumised kirjadele valmis mustandina",
+      "point3": "Assistent, kes vastab teie enda dokumentide põhjal",
+      "proof": "Vaata näiteid"
+    },
+    "software": {
+      "kicker": "Tarkvara",
+      "title": "Eritarkvara",
+      "point1": "Kodulehed ja veebirakendused disainist käivituseni",
+      "point2": "Sisemised tööriistad, kus valmistarkvara ei sobi",
+      "point3": "API-d, webhookid ja liidesed teie süsteemide vahel",
+      "proof": "Vaata töid"
+    },
+    "building": {
+      "kicker": "Praegu ehitan",
+      "title": "Kahest skännist vastuseni",
+      "body": "Skaneeri sama ruumi kaks korda ja saad teada, mis muutus, kui palju ja mis on järgmine samm. Esmalt NVIDIA Blackwelli GPU-de jaoks, seejärel EL-i AI Factory'de jaoks (NVIDIA ja AMD). Tulemused avaldan siin."
+    }
   },
   "partners": {
     "web_expert": "Web Expert",
@@ -45,6 +181,291 @@
     "mobile-desktop-applications": "Mobiili -/ Töölauarakendus",
     "custom-software": "Muu"
   },
+  "examples": {
+    "ariaLabel": "Näited sellest, mida ehitan",
+    "kicker": "Mida ma ehitan",
+    "titleBefore": "Neli tööd, mida teie meeskond ei peaks",
+    "titleHighlight": "käsitsi tegema",
+    "sub": "Need on kõige levinumad. Kui teie meeskond kordab midagi iga nädal, saan selle tõenäoliselt iseseisvalt tööle panna.",
+    "cta": "Rääkige mulle enda omast →",
+    "documents": {
+      "kicker": "Dokumendid",
+      "before": "Arved sisestatakse käsitsi",
+      "after": "Arved sisestavad end ise",
+      "how": "Loeb PDF-e ja e-kirju ning täidab raamatupidamis- või majandustarkvara. Inimene ainult kinnitab."
+    },
+    "inbox": {
+      "kicker": "Postkast",
+      "before": "Igale päringule vastatakse nullist",
+      "after": "Vastus on valmis enne, kui postkasti avate",
+      "how": "Sorteerib sissetulevad kirjad, koostab vastuse ja hinnapakkumise mustandi ning suunab õigele inimesele."
+    },
+    "knowledge": {
+      "kicker": "Teadmised",
+      "before": "„Küsi Mardilt, tema teab“",
+      "after": "Vastused teie enda dokumentidest",
+      "how": "Sisemine abiline, mis otsib teie juhenditest, lepingutest ja varasematest projektidest."
+    },
+    "systems": {
+      "kicker": "Süsteemid",
+      "before": "Kopeerimine Exceli ja kolme süsteemi vahel",
+      "after": "Tööriistad, mis räägivad omavahel",
+      "how": "Andmed liiguvad süsteemide vahel ise. Nädalaraport kirjutab end ise."
+    }
+  },
+  "work": {
+    "ariaLabel": "Tööd ja kontakt",
+    "open": "Vaata",
+    "close": "Sulge",
+    "visit": "Ava leht",
+    "tenzo": {
+      "kicker": "Oma toode",
+      "title": "Tenzo / Shap3D",
+      "line": "3D-kinnisvaratuurid, kahel turul ühest koodibaasist.",
+      "problem": "Ostjad kõnnivad kinnisvarast brauseris läbi 3D-tuurina, mitte ei klõpsi 360° fotosid.",
+      "solution": "Ehitasin 3D-tuuri toote algusest lõpuni ja viisin selle ühest koodibaasist kahele turule, Tenzo ja Shap3D nime all. All on üks tuur, mida saab ise läbi käia."
+    },
+    "platform": {
+      "kicker": "Oma toode · SaaS",
+      "title": "3D platvorm",
+      "line": "Kliendid loovad ja majutavad oma 3D-tuure. Ideest tootmiseni 2 nädalaga.",
+      "problem": "Kinnisvaraomanikud ja kohtade pidajad tahavad 3D-tuure, mida jagada lingi, embed'i või oma vaaturina, ilma 3D-tarkvara õppimata.",
+      "solution": "Ehitasin platvormi ideest tootmiseni 2 nädalaga. Kliendid loovad ja majutavad seal oma 3D-tuure."
+    },
+    "district": {
+      "kicker": "3D müügileht",
+      "title": "3D linnaosa vaatur",
+      "line": "150 hoonega linnaosa. Ostja valib korteri ja kõnnib sellest läbi enne ehitust.",
+      "problem": "Elamuarendaja ehitab umbes 150 hoonega linnaosa. Ostjad pidid kodusid jooniste järgi ette kujutama.",
+      "solution": "Ehitasin sellele interaktiivse 3D müügilehe. Ostja valib hoone ja korteri ning kõnnib sellest veebis läbi enne, kui see on ehitatud."
+    },
+    "avatar": {
+      "kicker": "Drillin · 3D ja AI",
+      "title": "Videost 3D inimene",
+      "line": "Sisse üks telefonivideo, välja liikuv 3D inimene.",
+      "intro": "Ehitasin Drillinile 4D digitaalse inimese töövoo, mis teeb tavalisest videost liikuva 3D inimese, kes kordab salvestatud liikumist, iOS-i (RealityKit) ja veebi jaoks. Ükski olemasolev tööriist seda ei teinud, seega ühendab töövoog mitu teadusmeetodit. Avatarid on 4D Gaussian splat tegelastena Drillini iOS-i liitreaalsuse rakenduses.",
+      "motion": {
+        "title": "Video → 4D liikumine",
+        "body": "Töövoog leiab tantsija 3D poosi igas kaadris, 30 korda sekundis, ja teeb sellest liikuva skeleti: 4D liikumise. Ilma stuudio, markerite ja lisakaamerateta."
+      },
+      "skin": {
+        "title": "4 pilti → 3DGS nahk",
+        "body": "Neljast fotost, eest, tagant ja mõlemalt küljelt, saab inimese 3D Gaussian splat (3DGS) mudel. Üks nahk valmib ühel GPU-l umbes 4,5 sekundiga. Tegin neid ühe korraga umbes 300.",
+        "mediaAlt": "Neli fotot inimesest külje, eest ja tagant, millest 3D nahk tehti"
+      },
+      "result": {
+        "title": "Nahk 4D liikumise peal",
+        "body": "Nahk seotakse skeletiga ja kordab videos olevat tantsu. Seda saab vaadata igast nurgast. See mängib minu enda WebGL-vaaturis brauseris ja ekspordib USDZ-failiks iPhone'i ja Vision Pro AR-i jaoks.",
+        "mediaAlt": "Neljast fotost tehtud 3D inimene kuues tantsupoosis"
+      },
+      "note": "Ehitatud PyTorchi ja CUDA-ga NVIDIA Blackwelli töövoogude jaoks. CUDA laiendused kompileerisin Blackwelli jaoks ise, nii et töövoog jookseb Blackwelli masinatel."
+    },
+    "drillin": {
+      "kicker": "AI turundusautomaatika",
+      "title": "Drillin",
+      "line": "AI-põhine väljaminev müügisüsteem, mis tõi kümneid müügikohtumisi.",
+      "problem": "Drillin ehitab AI-agente ja rakendusi suurettevõtetele ja kasvufirmadele. Neil oli vaja pidevat müügikohtumiste voogu õigete ettevõtetega.",
+      "solution": "Mai kuni august 2026 ehitasin nende AI-põhise väljamineva müügisüsteemi: Google Workspace ja DNS (SPF, DKIM, DMARC) igale saatvale domeenile, kirjapõhjad ning LLM-agendid Claude'i ja OpenAI API ning Instantly peal, mis saadavad kirju, vastavad, broneerivad kohtumisi ja koostavad pakkumisi. See tõi kümneid müügikohtumisi."
+    },
+    "webexpert": {
+      "kicker": "Toode, AI ja frontend",
+      "title": "Web Expert",
+      "line": "Toote- ja AI-insener uue AI SaaS-i juures. Enne seda suure ettevõtte veebi frontend.",
+      "saas": {
+        "title": "AI SaaS toode (NDA) · Toote- ja AI-insener",
+        "body": "Alates novembrist 2026 panen paika uue AI-põhise SaaS-toote kontseptsiooni ja kasutajateekonna väikestele ja keskmistele ettevõtetele. Ehitasin ettevõtte juhtkonnale töötava AI prototüübi."
+      },
+      "enterprise": {
+        "title": "Suur ettevõttest klient · Frontend-arendaja",
+        "body": "Mai kuni juuli 2026 agentuuri tiimis koos projektijuhi ja analüütiku, arhitekti ja backend-arendajaga. Ehitasime kliendi kakskeelse avaliku veebi Drupali asemel headless-lahendusele (Prismic CMS, Next.js, Node). Vastutasin kogu frontendi eest ja andsin selle üle tähtajaks.",
+        "point1": "Olemasoleva disaini täpne ülesehitus uues frontendis, iga lehe sektsioon muudetav CMS-is.",
+        "point2": "Serveris renderdatud lehed, mis sisu muutudes ise uuenevad, optimeeritud pildid ja SEO-väljad igale lehetüübile.",
+        "point3": "Kliendi turuandmed reaalajas: hinnaplokid ja kaardid, mis brauseris värskenevad.",
+        "point4": "Vormid ja uudiskirjaga liitumine koos reCAPTCHA, küpsiste nõusoleku ja Google Analyticsiga. Iga funktsioon analüütiku spetsifikatsioonist funktsionaalse testimiseni ja kliendi vastuvõtutestimiseni."
+      }
+    },
+    "lawfirm": {
+      "kicker": "Full-stack ja plokiahel",
+      "title": "Unified Global Services",
+      "line": "Viis ürituse veebi ja plokiahelal varundussüsteem. Next.js, React, PostgreSQL, Motoko.",
+      "websites": {
+        "title": "Ürituste veebid",
+        "body": "Unified Global Services, Sydney advokaadibüroo, vajas veebe üritustele üle Austraalia. Ainsa arendajana, otse kliendiga töötades, ehitasin viis ürituse veebi kontseptsioonist käivitamiseni Next.js-i, Reacti ja PostgreSQL-iga, majutatud Vercelis ja Oracle Cloudis. Iga registreerunud osaleja saab Mailguni kaudu ajastatud iganädalasi kirju."
+      },
+      "backup": {
+        "title": "Varundussüsteem",
+        "body": "Nende enda süsteemid jooksid pidevalt kokku ja varukoopiad koos nendega. Pakkusin välja varundussüsteemi Internet Computeri plokiahelal, kus pole ühte serverit, mille rike kõik maha võtaks. Failid krüpteeritakse kasutaja seadmes AES-256-GCM-iga, jagatakse tükkideks ja hajutatakse viie salvestussõlme vahel. Töötajad logivad sisse Internet Identityga ja võtme saavad ainult kinnitatud inimesed.",
+        "imageAlt": "Illustratsioon töölauarakendusest, mis laeb krüpteeritud faile viide salvestussõlme",
+        "imageCaption": "Illustratsioon, mitte päris rakenduse ekraanipilt.",
+        "codeNote": "GitHubis olev kood on varasem versioon, mille tegin hobina enne seda projekti. See on aegunud ja pooleli.",
+        "codeLink": "Vaata varajast versiooni"
+      }
+    },
+    "earlier": {
+      "kicker": "Varasemad tööd",
+      "title": "Limegrow ja NewWebTec",
+      "line": "Algusest lõpuni ehitatud digikoodide pood ja frontend-töö Saksamaal.",
+      "limegrow": {
+        "title": "Limegrow · Full-stack arendaja (praktika), 2023",
+        "body": "Ehitasin digitaalsete tootekoodide müügiplatvormi esimese terviklikult töötava versiooni, mille tiim võttis seejärel testimisse ja edasiarendusse. Rollidega kliendikontod, koodide automaatne saatmine e-postiga koos kohaletoimetamise jälgimisega, laoseis reaalajas ja tellimuste pettusekontroll."
+      },
+      "newwebtec": {
+        "title": "NewWebTec, Jena · Frontend-arendaja (praktika), 2022",
+        "body": "Kohanduvad veebilehed ja korduvkasutatavad UI-komponendid rahvusvahelises tiimis."
+      }
+    }
+  },
+  "threeD": {
+    "metaTitle": "3D-teenused",
+    "metaDescription": "3D punktipilved ja Gaussian splatid PortalCami LiDAR-skännist ja DJI drooniga pildistamisest, 3D-tuurid fotodest ja arhitekti joonistest ning olemasolevate skännide GPU-töötlus. Eestis.",
+    "hero": {
+      "kicker": "3D-teenused",
+      "titleBefore": "Punktipilved ja",
+      "titleHighlight": "läbikõnnitav 3D",
+      "sub": "Skännin hooneid, objekte ja ruume PortalCami ja DJI drooniga ning teen 3D-tuure fotodest ja arhitekti joonistest. Punktipilv inseneridele, brauseris vaadatav 3D kõigile teistele.",
+      "cta": "Räägi, mida tahad 3D-s"
+    },
+    "outputs": {
+      "kicker": "Mida saate",
+      "title": "Ühest skännist kahte sorti 3D",
+      "sub": "Enamasti on vaja mõlemat: täpseid andmeid neile, kes projekteerivad ja ehitavad, ning vaadet, mida igaüks saab avada.",
+      "points": {
+        "title": "3D punktipilved",
+        "body": "Miljonid punktid päris pindadel. Avaneb CAD-, BIM- ja GIS-tarkvaras.",
+        "point1": "E57- ja LAS-failid",
+        "point2": "3D-võrgud (OBJ) ja ortofotod",
+        "point3": "Puhastatud ja joondatud, teie meeskonnale valmis"
+      },
+      "splats": {
+        "title": "3D Gaussian splatid",
+        "body": "Fotorealistlik 3D, mis töötab igas brauseris, ka telefonis. Midagi pole vaja paigaldada.",
+        "point1": "Kõnnite või lendate läbi lingi kaudu",
+        "point2": "Saab panna oma kodulehele",
+        "point3": "Jagage klientide, investorite ja pangaga"
+      },
+      "note": "See ei ole geodeetiline mõõdistus. Kui vajate mõõdistuse täpsusega koordinaate, teen tööd koos kutselise geodeediga."
+    },
+    "methods": {
+      "kicker": "Kuidas ma skännin",
+      "title": "Neli viisi 3D saamiseks",
+      "sub": "Valige selle järgi, mida on vaja näidata ja kui täpne see peab olema.",
+      "youGet": "Saate",
+      "portalcam": {
+        "tag": "LiDAR ja kaamerad, maa pealt",
+        "title": "PortalCami skännimine",
+        "body": "Käeshoitav XGRIDS PortalCam salvestab LiDAR-i ja fotod korraga, kui ma hoonest läbi kõnnin. Saate samast ruumist punktipilve ja fotorealistliku 3D-mudeli.",
+        "point1": "Siseruumid, trepikojad ja tehnoruumid",
+        "point2": "Fassaadid, hoovid ja tänavad",
+        "point3": "Muinsusobjektid ja kaevamised",
+        "get": "Punktipilv, 3D-võrk ja brauseris vaadatav 3D splat"
+      },
+      "drone": {
+        "tag": "DJI droon 4K-kaameraga, õhust",
+        "title": "Drooniga skännimine ja ülevaatus",
+        "body": "Sajad üksteisega kattuvad fotod õhust saavad 3D-mudeliks katusest, fassaadidest ja kogu objektist. Näete seda, kuhu maa pealt keegi ei ulatu.",
+        "point1": "Katused ja fassaadid ülevalt",
+        "point2": "Ehituse progress kuust kuusse",
+        "point3": "Krundid, hoovid ja terved objektid",
+        "get": "Ortofoto, 3D-mudel, punktipilv ja 3D splat"
+      },
+      "photos": {
+        "tag": "Fotod ja AI",
+        "title": "3D-tuurid fotodest",
+        "body": "Tavalistest fotodest saab 3D-tuur, milles saab ringi käia. Kiireim viis ruumi näitamiseks, mõeldud müügiks ja üürimiseks, mitte täpseteks mõõtudeks.",
+        "point1": "Müügi- ja üürikorterid ning majad",
+        "point2": "Kontorid, poed ja üritusepaigad",
+        "point3": "Valmis päevadega, mitte nädalatega",
+        "get": "3D-tuuri link ja põhiplaan"
+      },
+      "drawings": {
+        "tag": "Enne kui see on ehitatud",
+        "title": "3D-tuurid arhitekti joonistest",
+        "body": "Arhitekti plaanidest, CAD- või BIM-failidest teen hoonest 3D-tuuri enne ehituse algust. Ostjad ja investorid kõnnivad ruumides, mida veel pole.",
+        "point1": "Uusarendused eelmüügiks",
+        "point2": "Renoveerimine enne ja pärast",
+        "point3": "Planeeringu kontroll enne ehitamist",
+        "get": "3D-tuuri link kodulehele ja müügiks"
+      }
+    },
+    "example": {
+      "kicker": "Näide: 3D-tuur fotodest",
+      "title": "56 fotot, üks läbikõnnitav korter",
+      "sub": "Sisse läks 56 tavalist fotot korterist. Välja tuli 3D-tuur, milles saab ringi käia, ja põhiplaan.",
+      "inputKicker": "Sisend",
+      "inputCaption": "4 fotot 56-st",
+      "photoAlt": "Korteri foto, millest 3D-tuur tehti",
+      "outputKicker": "Väljund",
+      "floorplanAlt": "Korteri põhiplaan, kuhu on märgitud kaamera asukohad",
+      "point1": "3D-tuur, mis töötab igas brauseris",
+      "point2": "Ringi saab liikuda WASD-klahvide ja hiirega",
+      "point3": "Põhiplaan, kuhu on märgitud kaamera asukohad",
+      "cta": "Ava 3D-tuur ↗"
+    },
+    "uses": {
+      "kicker": "Kellele",
+      "title": "Kus 3D end ära tasub",
+      "before": {
+        "title": "Seis enne ehitust",
+        "body": "Objekti ja naaberhoonete 3D-ülesvõte enne tööde algust. Kui keegi väidab, et tekkis uus pragu, on teil tõend olemas."
+      },
+      "progress": {
+        "title": "Ehituse progress",
+        "body": "Objekt õhust iga kuu. Omanik, investorid ja pank näevad edenemist ilma kohale sõitmata."
+      },
+      "heritage": {
+        "title": "Muinsus ja kaevamised",
+        "body": "Kaevamised ja mälestised dokumenteeritud 3D-s, kiiremini kui käsitsi joonistades."
+      },
+      "sales": {
+        "title": "Müügi- ja üürituurid",
+        "body": "Ostjad kõnnivad kodust või uusarendusest läbi enne, kui nad kohale tulevad."
+      }
+    },
+    "process": {
+      "kicker": "Skännide töötlus",
+      "title": "Skännid on juba olemas? Mina töötlen need",
+      "sub": "Toorskänn on harva kohe kasutusvalmis. Lasen selle läbi oma PyTorchi ja CUDA peal ehitatud GPU-töövoo ja annan tagasi tulemuse, millega su meeskond saab edasi töötada.",
+      "clean": {
+        "title": "Puhastan",
+        "body": "Parandan, mis skänneril valesti läks.",
+        "point1": "Eemaldan hõljuvad osad, müra ja hägususe",
+        "point2": "Ühtlustan säri ja värvid",
+        "point3": "Liidan ja joondan mitu skänni üheks"
+      },
+      "convert": {
+        "title": "Konverdin",
+        "body": "Skänn jõuab tööriistadesse, mida juba kasutad.",
+        "point1": "Gaussian splatid veebi jaoks (PLY, SPZ)",
+        "point2": "Punktipilved ja võrgumudelid BIM-i ja CAD-i jaoks",
+        "point3": "OpenUSD 3D- ja simulatsioonitööriistade jaoks"
+      },
+      "compute": {
+        "title": "Kus see jookseb",
+        "body": "Sina otsustad, kus su andmeid töödeldakse.",
+        "point1": "Minu GPU-tööjaamas Eestis",
+        "point2": "EL-i sisesel GPU-pilvel",
+        "point3": "Sinu enda serveris, kui andmed ei tohi majast välja minna"
+      }
+    },
+    "steps": {
+      "kicker": "Kuidas see käib",
+      "title": "Kolm sammu",
+      "step1": {
+        "title": "Kõne",
+        "body": "15 minutit. Räägid, mida tahad 3D-s ja kus seda kasutatakse."
+      },
+      "step2": {
+        "title": "Skänn",
+        "body": "Tulen kohale PortalCami või drooniga või töötan teie fotode ja joonistega."
+      },
+      "step3": {
+        "title": "Üleandmine",
+        "body": "Saate punktipilve ja failid oma meeskonnale ning 3D-lingi kõigile teistele. Muudan, mida soovite muuta."
+      }
+    },
+    "contactAria": "Küsi 3D kohta",
+    "contactTitle": "Mida sa tahad 3D-s?"
+  },
   "inquiry": {
     "eyebrow": "ALUSTAME 15-MINUTILISE TASUTA KÕNEGA",
     "title": "Milline probleem sul on?",
@@ -52,6 +473,12 @@
     "email": "Töö e-post",
     "projectType": "Projekti tüüp",
     "projectSelect": "Vali üks",
+    "types": {
+      "website": "Veebileht",
+      "internal-tool": "Sisemine tööriist",
+      "scan": "3D",
+      "other": "Muu"
+    },
     "phone": "Telefon",
     "optional": "(valikuline)",
     "message": "Kirjelda probleemi",
@@ -149,5 +576,102 @@
     "imgInteriorAlt": "Hele korteri elutuba pehme hommikvalguses",
     "imgFacadeAlt": "Moodsa ridaelamu fassaad pehmes päevavalguses",
     "imgDetailAlt": "Vaikne koridor heleda puidu ja pehme varjuga"
+  },
+  "home2": {
+    "nav": {
+      "work": "Tööd",
+      "now": "Praegu",
+      "services": "Teenused",
+      "about": "Minust",
+      "cta": "Broneeri tasuta kõne"
+    },
+    "hero": {
+      "kicker": "Steven Kristjan Rekand · Thymose asutaja",
+      "sub": "AI-insener ja generalist, kes on 5 aastat tarkvara ehitanud. Töötan otse teiega, esimesest kõnest tootmiseni.",
+      "secondary": "Vaata töid",
+      "imageLabel": "Päris korter, skännitud läbikõnnitavaks 3D-ks",
+      "replyTitle": "Vastan 1–4 tunni jooksul",
+      "replyBody": "Räägite inimesega, kes seda ehitab."
+    },
+    "stats": {
+      "s1": {
+        "big": "5 aastat",
+        "label": "tarkvara ehitamist klientidele ja oma toodetele"
+      },
+      "s2": {
+        "big": "300",
+        "label": "3D-inimest fotodest alla 23 minutiga"
+      },
+      "s3": {
+        "big": "150",
+        "label": "hoonet ühes interaktiivses 3D müügilehes"
+      },
+      "s4": {
+        "big": "2 nädalat",
+        "label": "ideest tootmiseni minu 3D-tuuride platvormil"
+      }
+    },
+    "partners": "Koostöös",
+    "now": {
+      "kicker": "Praegu",
+      "title": "Mida ma praegu ehitan",
+      "sub": "Päris töö, mitte plaanid. Siia lähevad minu nädalad.",
+      "since": "Alates",
+      "items": {
+        "webexpert": {
+          "org": "Web Expert",
+          "role": "Toote- ja AI-insener",
+          "body": "Uus AI-põhine SaaS-toode väikestele ja keskmistele ettevõtetele (NDA). Panen paika toote ja kasutajateekonna ning ehitasin juhtkonnale AI prototüübi.",
+          "since": "nov 2026"
+        },
+        "drillin": {
+          "org": "Drillin",
+          "role": "AI- ja 3D-insener",
+          "body": "4D digitaalsed inimesed: sisse tavaline video, välja liikuvad avatarid, mis on Gaussian splat tegelastena Drillini iOS-i AR-rakenduses.",
+          "since": "nov 2026"
+        },
+        "thymos": {
+          "org": "Thymos",
+          "role": "Asutaja",
+          "body": "Tenzo / Shap3D 3D-tuurid kahel turul ja 3D platvorm, kus kliendid loovad ja majutavad oma tuure.",
+          "since": "mai 2026"
+        },
+        "local3dgs": {
+          "org": "Local3DGS",
+          "role": "Oma GPU-töövoog",
+          "body": "Sisse fotod ja LiDAR-skännid, välja läbikõnnitavad 3D Gaussian splatid. Säästab umbes 2000 € aastas litsentsidelt ja 5 € iga tuuri pealt.",
+          "since": "2026"
+        }
+      }
+    },
+    "work": {
+      "kicker": "Valitud tööd",
+      "title": "Valminud tööd",
+      "sub": "Vajuta projektile, et lugeda, mis oli probleem ja mida ma ehitasin.",
+      "more": "Loe lähemalt"
+    },
+    "services": {
+      "kicker": "Teenused",
+      "title": "Mida ma saan teile ehitada",
+      "sub": "Iga teenus viib tööni, mille olen juba teinud.",
+      "more": "Vaata tõestust"
+    },
+    "process": {
+      "kicker": "Kuidas ma töötan",
+      "title": "Kolm sammu, ilma üllatusteta"
+    },
+    "about": {
+      "kicker": "Minust",
+      "title": "Üks inimene esimesest kõnest tootmiseni",
+      "body": "AI-insener ja generalist 5-aastase kogemusega: veebiplatvormid, LLM-agentide töövood ja automatiseerimine, 3D/4D ja GPU-töövood. Kirjutan spetsifikatsioonid ja testid, juhin AI-koodiagente ja vaatan nende töö üle, nii et saate seenior-taseme töö väikese tiimi kiirusega.",
+      "photoAlt": "Steven Kristjan Rekand, Thymose asutaja",
+      "linkedin": "LinkedIni profiil"
+    },
+    "contact": {
+      "kicker": "Kontakt",
+      "title": "Öelge, mida on vaja ehitada",
+      "body": "Tasuta 15-minutiline kõne. Saate kohe teada, kas see on tehtav, kui kaua see võtab ja mis see maksab."
+    },
+    "footer": "Thymos OÜ · Tallinn / Tartu, Eesti"
   }
 }

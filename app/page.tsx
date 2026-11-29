@@ -1,16 +1,18 @@
 import styles from "./page.module.scss";
 
+import Examples from "./sections/examples";
 import Hero from "./sections/hero";
-import Inquiry from "./sections/inquiry";
-import Viewer from "./sections/viewer";
+import Services from "./sections/services";
+import Work from "./sections/work";
 
 export default function Home() {
   return (
     <div className={styles.app}>
       <main className={styles.main}>
         <Hero />
-        <Inquiry />
-        <Viewer />
+        <Services />
+        <Examples />
+        <Work />
       </main>
     </div>
   );
