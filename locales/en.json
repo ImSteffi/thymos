@@ -267,6 +267,38 @@
       "problem": "Drillin builds AI agents and apps for enterprises and scaleups. They needed a steady flow of sales meetings with the right companies.",
       "solution": "From May to August 2026 I built their AI-driven outbound sales system: Google Workspace and DNS (SPF, DKIM, DMARC) for every sending domain, email templates, and LLM agents on the Claude and OpenAI APIs and Instantly that send outbound emails, reply, book meetings and draft quotes. It brought in tens of sales meetings."
     },
+    "firesafety": {
+      "kicker": "Custom software · AI automation",
+      "title": "AI fire-safety reports",
+      "line": "Walk the site in Meta smart glasses, take photos, talk, and AI writes the inspection report.",
+      "problem": "A fire-safety expert inspects buildings and writes an official report after every visit. Each finding has to be tied to the right fire-safety regulation or standard.",
+      "solution": "Custom software in two parts. On site, the expert wears Meta smart glasses, takes photos and videos of what they see and dictates notes over them. Everything goes straight to a platform that holds the fire-safety regulations, standards and the expert's own data. AI puts the photos, the dictation and the matching requirements together into a draft report the expert reviews.",
+      "glasses": {
+        "label": "On site",
+        "title": "Glasses",
+        "point1": "The expert walks the building with the glasses on and both hands free.",
+        "point2": "Photos and videos are taken with a voice command or a tap on the frame.",
+        "point3": "A note is dictated over each photo or video, right in front of the problem.",
+        "point4": "Everything goes to the platform. Nothing is typed on site."
+      },
+      "platform": {
+        "label": "In the office",
+        "title": "Platform",
+        "point1": "Holds the fire-safety regulations, standards and the expert's own data.",
+        "point2": "Links every photo to its dictated note and to the building.",
+        "point3": "AI ties each finding to the right regulation or standard.",
+        "point4": "AI writes a draft inspection report from the photos, notes and requirements.",
+        "point5": "The expert reviews the report, edits it if needed and approves it."
+      },
+      "mock": {
+        "report": "Inspection report",
+        "draft": "AI draft",
+        "finding": "Finding",
+        "rule": "Regulation",
+        "note": "Dictated note",
+        "glasses": "Smart glasses"
+      }
+    },
     "webexpert": {
       "kicker": "Product, AI & frontend",
       "title": "Web Expert",
@@ -313,7 +345,11 @@
         "title": "NewWebTec, Jena · Frontend Developer (Internship), 2022",
         "body": "Responsive websites and reusable UI components, built in an international team."
       }
-    }
+    },
+    "back": "Thymos",
+    "next": "Next project",
+    "ctaTitle": "Have a similar problem?",
+    "ctaButton": "Book a free 15-minute call"
   },
   "threeD": {
     "metaTitle": "3D services",

@@ -267,6 +267,38 @@
       "problem": "Drillin ehitab AI-agente ja rakendusi suurettevõtetele ja kasvufirmadele. Neil oli vaja pidevat müügikohtumiste voogu õigete ettevõtetega.",
       "solution": "Mai kuni august 2026 ehitasin nende AI-põhise väljamineva müügisüsteemi: Google Workspace ja DNS (SPF, DKIM, DMARC) igale saatvale domeenile, kirjapõhjad ning LLM-agendid Claude'i ja OpenAI API ning Instantly peal, mis saadavad kirju, vastavad, broneerivad kohtumisi ja koostavad pakkumisi. See tõi kümneid müügikohtumisi."
     },
+    "firesafety": {
+      "kicker": "Eritarkvara · AI automatiseerimine",
+      "title": "AI tuleohutuse aktid",
+      "line": "Objektil Meta prillid peas: pildid, dikteerimine ja AI koostab akti.",
+      "problem": "Tuleohutuse ekspert käib objektidel ja koostab pärast iga ülevaatust akti. Iga tähelepanek tuleb siduda õige tuleohutuse määruse või standardiga.",
+      "solution": "Eritarkvara kahes osas. Objektil kannab ekspert Meta nutiprille, teeb pilte ja videoid ning dikteerib tähelepanekud peale. Kõik liigub otse platvormile, kus on tuleohutuse määrused, standardid ja eksperdi enda andmed. AI paneb pildid, dikteeritud märkmed ja õiged nõuded kokku akti mustandiks, mille ekspert üle vaatab.",
+      "glasses": {
+        "label": "Objektil",
+        "title": "Prillid",
+        "point1": "Ekspert käib objektil, prillid peas ja mõlemad käed vabad.",
+        "point2": "Pildid ja videod teeb häälkäsu või raamile puudutusega.",
+        "point3": "Iga pildi või video kohta dikteerib ta märkme kohe probleemi juures.",
+        "point4": "Kõik liigub platvormile. Objektil ei pea midagi trükkima."
+      },
+      "platform": {
+        "label": "Kontoris",
+        "title": "Platvorm",
+        "point1": "Sisaldab tuleohutuse määrusi, standardeid ja eksperdi enda andmeid.",
+        "point2": "Seob iga pildi tema juurde dikteeritud märkme ja objektiga.",
+        "point3": "AI seob iga tähelepaneku õige määruse või standardiga.",
+        "point4": "AI koostab piltidest, märkmetest ja nõuetest akti mustandi.",
+        "point5": "Ekspert vaatab akti üle, parandab vajadusel ja kinnitab."
+      },
+      "mock": {
+        "report": "Ülevaatuse akt",
+        "draft": "AI mustand",
+        "finding": "Tähelepanek",
+        "rule": "Määrus",
+        "note": "Dikteeritud märge",
+        "glasses": "Nutiprillid"
+      }
+    },
     "webexpert": {
       "kicker": "Toode, AI ja frontend",
       "title": "Web Expert",
@@ -313,7 +345,11 @@
         "title": "NewWebTec, Jena · Frontend-arendaja (praktika), 2022",
         "body": "Kohanduvad veebilehed ja korduvkasutatavad UI-komponendid rahvusvahelises tiimis."
       }
-    }
+    },
+    "back": "Thymos",
+    "next": "Järgmine projekt",
+    "ctaTitle": "Sarnane probleem?",
+    "ctaButton": "Broneeri tasuta 15-minutiline kõne"
   },
   "threeD": {
     "metaTitle": "3D-teenused",

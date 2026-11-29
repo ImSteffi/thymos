@@ -1,0 +1,323 @@
+@use "../../tokens" as *;
+
+.page {
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1.5rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem);
+  background: $paper;
+  color: $ink;
+}
+
+.mast {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.back {
+  color: $ink;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+
+  &:hover {
+    color: $blue;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $ink;
+    outline-offset: 3px;
+  }
+}
+
+.lang {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.langBtn {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0.15rem;
+  border: 1px solid transparent;
+  border-radius: $radius-sm;
+  background: none;
+  cursor: pointer;
+  opacity: 0.45;
+  transition:
+    opacity 160ms ease,
+    border-color 160ms ease;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.langActive {
+  opacity: 1;
+  border-color: $sand;
+}
+
+.langFlag {
+  display: block;
+  width: 1.35rem;
+  height: auto;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.25rem, 5vw, 4rem);
+  max-width: 52rem;
+  margin: 0 auto;
+  padding-top: clamp(1rem, 4vw, 3rem);
+}
+
+.mainWide {
+  max-width: 76rem;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.kicker {
+  color: $mute;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.5vw, 1.1rem);
+}
+
+.logo {
+  flex: none;
+  width: clamp(2.75rem, 5vw, 4rem);
+  height: clamp(2.75rem, 5vw, 4rem);
+  border: 1px solid $sand;
+  border-radius: $radius;
+  background: $white;
+  object-fit: contain;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+.lead {
+  margin: 0;
+  max-width: 44ch;
+  color: $mute;
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  line-height: 1.45;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.tour {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 0;
+  border-radius: $radius;
+  background: $ink;
+}
+
+.copy {
+  margin: 0;
+  max-width: 62ch;
+  color: $ink;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.part {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  padding-top: 0.9rem;
+  border-top: 1px solid $sand;
+}
+
+.partTitle {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 62ch;
+  color: $mute;
+  font-size: 0.95rem;
+  line-height: 1.45;
+
+  li {
+    position: relative;
+    padding-left: 1.1rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.6em;
+      left: 0;
+      width: 0.4rem;
+      height: 0.4rem;
+      background: $blue;
+    }
+  }
+}
+
+.note {
+  margin: 0;
+  max-width: 62ch;
+  color: $mute;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.visit {
+  color: $blue;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    color: $blue-hover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $ink;
+    outline-offset: 3px;
+  }
+}
+
+.figure {
+  width: 100%;
+  margin: 0.35rem 0 0;
+}
+
+.figureImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid $sand;
+  border-radius: $radius;
+}
+
+.figureCaption {
+  margin-top: 0.45rem;
+  color: $mute;
+  font-size: 0.8rem;
+}
+
+.foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(0.75rem, 1.5vw, 1.1rem);
+  padding-top: clamp(1.5rem, 3vw, 2rem);
+  border-top: 1px solid $sand;
+}
+
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border-radius: $radius;
+  background: $ink;
+  color: $white;
+}
+
+.ctaTitle {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.ctaButton {
+  padding: 0.85rem 1.3rem;
+  border-radius: $radius-sm;
+  background: $blue;
+  color: $white;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    background: $blue-hover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $white;
+    outline-offset: 3px;
+  }
+}
+
+.next {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border: 1px solid $sand;
+  border-radius: $radius;
+  background: $card;
+  color: $ink;
+  text-decoration: none;
+
+  &:hover {
+    border-color: $blue;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $ink;
+    outline-offset: 3px;
+  }
+}
+
+.nextTitle {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+@media (max-width: 640px) {
+  .foot {
+    grid-template-columns: 1fr;
+  }
+}
