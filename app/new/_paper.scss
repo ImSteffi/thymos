@@ -1,0 +1,72 @@
+// Shared tokens for the /new editorial pages (front page and articles).
+// Theme colours live in CSS variables on the page root; light and dark are mixins.
+
+$paper: var(--paper);
+$white: var(--surface);
+$ink: var(--ink);
+$text-2: var(--text-2);
+$meta: var(--meta);
+$line: var(--line);
+$line-soft: var(--line-soft);
+$coral: #ff7f50;
+$coral-ink: #1a0e07;
+$coral-dark: var(--coral-text);
+$dark: var(--button-dark);
+$tile: #131418;
+$fixed-white: #ffffff;
+
+@mixin light-theme {
+  --paper: #f9f9f8;
+  --surface: #ffffff;
+  --ink: #16181c;
+  --text-2: #545a64;
+  --meta: #6d7379;
+  --line: rgba(22, 24, 28, 0.12);
+  --line-soft: rgba(22, 24, 28, 0.08);
+  --line-strong: rgba(22, 24, 28, 0.25);
+  --coral-text: #b8471d;
+  --button-dark: #3a3a3a;
+  --icon-moon: block;
+  --icon-sun: none;
+  color-scheme: light;
+}
+
+@mixin dark-theme {
+  --paper: #0a0b0d;
+  --surface: #121316;
+  --ink: #f5f6f8;
+  --text-2: #a4aab3;
+  --meta: #8a8f98;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-soft: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --coral-text: #ff7f50;
+  --button-dark: #444444;
+  --icon-moon: none;
+  --icon-sun: block;
+  color-scheme: dark;
+}
+
+$headline: var(--font-headline), "Archivo", system-ui, sans-serif;
+$text: var(--font-text), "Source Sans 3", system-ui, sans-serif;
+$ui: var(--font-ui), "IBM Plex Sans", system-ui, sans-serif;
+$mono: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+
+$max: 119rem; // 1904px content width, as the reference: nearly full width with 48px gutters
+$gutter: 3rem;
+$gutter-sm: 1.25rem;
+
+@mixin container {
+  width: 100%;
+  max-width: calc(#{$max} + 2 * #{$gutter});
+  margin: 0 auto;
+  padding-left: $gutter;
+  padding-right: $gutter;
+}
+
+@mixin clamp($lines) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+}

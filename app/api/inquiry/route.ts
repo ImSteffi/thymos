@@ -45,12 +45,14 @@ export async function POST(request: Request) {
   if (!EMAIL_RE.test(email)) {
     return NextResponse.json({ error: "invalid_email" }, { status: 400 });
   }
-  if (!isInquiryType(project)) {
+  // Project type is optional: the /new contact form sends only name, email and message.
+  if (project && !isInquiryType(project)) {
     return NextResponse.json({ error: "invalid_project" }, { status: 400 });
   }
   if (!message || message.length > MESSAGE_MAX) {
     return NextResponse.json({ error: "invalid_message" }, { status: 400 });
   }
+  const projectLabel = isInquiryType(project) ? PROJECT_LABELS[project] : null;
 
   const to = process.env.INQUIRY_TO_EMAIL || "hello@thymos.ee";
   const from = process.env.INQUIRY_FROM_EMAIL || "Thymos <onboarding@resend.dev>";
@@ -58,7 +60,7 @@ export async function POST(request: Request) {
   const text = [
     `Company: ${name}`,
     `Email: ${email}`,
-    `Project: ${PROJECT_LABELS[project]}`,
+    projectLabel ? `Project: ${projectLabel}` : null,
     phone ? `Phone: ${phone}` : null,
     "",
     message,
@@ -76,7 +78,7 @@ export async function POST(request: Request) {
       from,
       to: [to],
       reply_to: email,
-      subject: `Project inquiry — ${PROJECT_LABELS[project]}`,
+      subject: projectLabel ? `Project inquiry — ${projectLabel}` : "Project inquiry",
       text,
     }),
   });
