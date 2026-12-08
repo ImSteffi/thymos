@@ -130,7 +130,7 @@
         },
         "humans": {
           "title": "3D inimesed partiidena",
-          "body": "Ehitasin Drillinile töövoo, millel põhineb „Videost 3D inimene“.",
+          "body": "Ehitasin Drillinile töövoo, millel põhineb „Videost 4D inimene“.",
           "point1": "300 3D inimest, igaüks neljast fotost, alla 23 minutiga ja ilma vigadeta: umbes 4,5 sekundit inimese kohta.",
           "point2": "Ühe video tants uue inimese peale umbes 3 minutiga, 152 363 splatist mudelina.",
           "point3": "Ekspordib USDZ-iks, mis läbib ARKiti kontrollid, ja RealityKiti splat-paketiks."
@@ -220,7 +220,7 @@
     "visit": "Ava leht",
     "tenzo": {
       "kicker": "Oma toode",
-      "title": "Tenzo / Shap3D",
+      "title": "Tenzo",
       "line": "3D-kinnisvaratuurid, kahel turul ühest koodibaasist.",
       "problem": "Ostjad kõnnivad kinnisvarast brauseris läbi 3D-tuurina, mitte ei klõpsi 360° fotosid.",
       "solution": "Ehitasin 3D-tuuri toote algusest lõpuni ja viisin selle ühest koodibaasist kahele turule, Tenzo ja Shap3D nime all. All on üks tuur, mida saab ise läbi käia."
@@ -241,7 +241,7 @@
     },
     "avatar": {
       "kicker": "Drillin · 3D ja AI",
-      "title": "Videost 3D inimene",
+      "title": "Videost 4D inimene",
       "line": "Sisse üks telefonivideo, välja liikuv 3D inimene.",
       "intro": "Ehitasin Drillinile 4D digitaalse inimese töövoo, mis teeb tavalisest videost liikuva 3D inimese, kes kordab salvestatud liikumist, iOS-i (RealityKit) ja veebi jaoks. Ükski olemasolev tööriist seda ei teinud, seega ühendab töövoog mitu teadusmeetodit. Avatarid on 4D Gaussian splat tegelastena Drillini iOS-i liitreaalsuse rakenduses.",
       "motion": {
@@ -268,8 +268,25 @@
       "solution": "Mai kuni august 2026 ehitasin nende AI-põhise väljamineva müügisüsteemi: Google Workspace ja DNS (SPF, DKIM, DMARC) igale saatvale domeenile, kirjapõhjad ning LLM-agendid Claude'i ja OpenAI API ning Instantly peal, mis saadavad kirju, vastavad, broneerivad kohtumisi ja koostavad pakkumisi. See tõi kümneid müügikohtumisi."
     },
     "firesafety": {
+      "article": {
+        "dek": "Inspektor käib objektil nutiprillidega, teeb pilte ja videoid ning dikteerib märkmed. Platvormi AI koostab nende põhjal akti mustandi ja seob iga tähelepaneku määrusega. Lahendus on arendamisel.",
+        "how": "Lahendus on kaheosaline eritarkvara. Objektil kannab inspektor nutiprille, teeb nähtust pilte ja videoid ning dikteerib märkmed peale. Kõik liigub otse platvormile, kus on määrused, standardid ja inspektori enda andmed. AI paneb pildid, märkmed ja sobivad nõuded kokku akti mustandiks, mille inspektor üle vaatab.",
+        "status": "Arendamisel",
+        "tags": {
+          "glasses": "Nutiprillid"
+        },
+        "inShort": "Lühidalt",
+        "short1": "Inspektor käib objektil, nutiprillid peas ja mõlemad käed vabad.",
+        "short2": "Pildid, videod ja dikteeritud märkmed liiguvad otse platvormile.",
+        "short3": "AI seob iga tähelepaneku õige määrusega ja koostab akti mustandi.",
+        "short4": "Inspektor vaatab iga akti üle, parandab vajadusel ja kinnitab.",
+        "site": "Objektil, nutiprillidega",
+        "office": "Kontoris, platvormil",
+        "stands": "Kus see praegu on",
+        "standsBody": "Lahendus on plaanitud ja arendamisel. See ei ole veel valmis toode, seega tulemusi ega numbreid siin veel ei ole. Otsustaja jääb inspektoriks: AI kirjutab mustandi, akti kinnitab inimene."
+      },
       "kicker": "Eritarkvara · AI automatiseerimine",
-      "title": "AI tuleohutuse aktid",
+      "title": "Automatiseeritud aktid inspektoritele",
       "line": "Objektil Meta prillid peas: pildid, dikteerimine ja AI koostab akti.",
       "problem": "Tuleohutuse ekspert käib objektidel ja koostab pärast iga ülevaatust akti. Iga tähelepanek tuleb siduda õige tuleohutuse määruse või standardiga.",
       "solution": "Eritarkvara kahes osas. Objektil kannab ekspert Meta nutiprille, teeb pilte ja videoid ning dikteerib tähelepanekud peale. Kõik liigub otse platvormile, kus on tuleohutuse määrused, standardid ja eksperdi enda andmed. AI paneb pildid, dikteeritud märkmed ja õiged nõuded kokku akti mustandiks, mille ekspert üle vaatab.",
@@ -619,15 +636,161 @@
       "now": "Praegu",
       "services": "Teenused",
       "about": "Minust",
-      "cta": "Broneeri tasuta kõne"
+      "contact": "Kontakt"
+    },
+    "paper": {
+      "search": "Otsi Thymosest",
+      "searchKey": "Vajuta /",
+      "noResults": "Otsingule ei vasta ükski lugu.",
+      "menu": "Menüü",
+      "closeMenu": "Sulge menüü",
+      "byline": "Steven Kristjan Rekand",
+      "threeD": "3D",
+      "trending": "Trendis",
+      "aboutLabel": "Thymosest",
+      "theme": "Tume režiim",
+      "role": "Forward deployed engineer ja AI-generalist",
+      "tagsLabel": "Sildid",
+      "featured": "Esiletõstetud",
+      "writtenBy": "Autor",
+      "moreFrom": "Veel autorilt",
+      "viewAll": "Vaata kõiki",
+      "startHere": "Uus Thymoses? Alusta siit",
+      "cat": {
+        "property": "3D-kinnisvaratuurid",
+        "offplan": "Visualiseering enne ehitust",
+        "capture": "3D-skaneerimine",
+        "humans": "4D digitaalsed inimesed",
+        "inspection": "AI ülevaatuse aktid",
+        "outbound": "AI väljuv müük",
+        "software": "Eritarkvara"
+      },
+      "label": {
+        "threeD": "3D ja 4D",
+        "ai": "AI-automaatika",
+        "software": "Eritarkvara"
+      },
+      "date": {
+        "drillin": "mai–aug 2026",
+        "earlier": "2022–2023"
+      },
+      "lead": {
+        "title": "Ostja kõnnib oma korteris enne, kui see on ehitatud",
+        "dek": "150 hoonega 3D-linnaosa lehel saab ostja korteris ringi käia enne, kui seda olemaski on."
+      },
+      "story": {
+        "tenzo": {
+          "title": "Tenzo",
+          "dek": "3D-kinnisvaratuurid, kahel turul ühest koodibaasist."
+        },
+        "platform": {
+          "title": "3D platvorm",
+          "dek": "Kliendid loovad ja majutavad oma 3D-tuure. Ideest tootmiseni 2 nädalaga."
+        },
+        "district": {
+          "title": "3D linnaosa vaatur",
+          "dek": "150 hoonega linnaosa. Ostja valib korteri ja kõnnib sellest läbi enne ehitust."
+        },
+        "photos": {
+          "title": "56 fotost 3D",
+          "dek": "Sisse 56 tavalist telefonifotot, välja läbikõnnitav 3D-korter."
+        },
+        "reality": {
+          "title": "3D-skaneerimine",
+          "dek": "Fotodest ja LiDARi skaneeringutest läbikõnnitav 3D."
+        },
+        "capture": {
+          "title": "LiDAR + droon",
+          "dek": "Töötan PortalCami LiDARi ja DJI droonidega: välja punktipilved ja fotorealistlik 3D."
+        },
+        "local3dgs": {
+          "title": "Local3DGS",
+          "dek": "Gaussi splatid töödeldakse majas oma GPU-l, umbes 5 € säästu tuuri kohta."
+        },
+        "avatar": {
+          "title": "Videost 4D inimene",
+          "dek": "Sisse üks telefonivideo, välja liikuv 3D inimene."
+        },
+        "drillin": {
+          "title": "Drillin",
+          "dek": "AI-põhine väljaminev müügisüsteem, mis tõi kümneid müügikohtumisi."
+        },
+        "firesafety": {
+          "title": "Automatiseeritud aktid inspektoritele",
+          "dek": "Objektil nutiprillid peas: pildid, dikteerimine ja AI kirjutab akti."
+        },
+        "lawfirm": {
+          "title": "UGS",
+          "dek": "Viis ürituse veebi ja plokiahelal varundussüsteem."
+        },
+        "webexpert": {
+          "title": "Web Expert",
+          "dek": "Toote- ja AI-insener uue AI SaaS-i juures."
+        },
+        "earlier": {
+          "title": "Varasemad tööd",
+          "dek": "Algusest lõpuni ehitatud digikoodide pood ja frontend-töö Saksamaal."
+        }
+      },
+      "tools": "Tööriistad",
+      "credit": {
+        "drillin": "Drillini projekt"
+      },
+      "tile": {
+        "buildings": "hoonet"
+      },
+      "gear": {
+        "label": "Varustus",
+        "items": {
+          "workstation": {
+            "title": "Kohalik tööjaam",
+            "body": "Minu oma riistvara Eestis, kus teie skaneeringuid ja mudeleid töödeldakse, alustades NVIDIA RTX 5090-st.",
+            "big": "Kohalik",
+            "small": "RTX 5090 · ja kasvab"
+          },
+          "factory": {
+            "title": "AI-tehas",
+            "body": "Mitme agendi töövood, kus Claude'i agendid viivad töö tellimusest spetsifikatsiooni, ehituse, ülevaatuse ja kinnituseni.",
+            "big": "Agendid",
+            "small": "Tellimusest kinnituseni"
+          },
+          "skills": {
+            "title": "Claude'i oskused",
+            "body": "Korduvkasutatavate oskuste kogu, mille agendid laadivad, et teha ülesanne iga kord ühtmoodi: 3D-interjööridest ja fotorealismi kontrollist koodiülevaatuse ja uurimistööni.",
+            "big": "Oskused",
+            "small": "Korduvkasutatav agendi oskusteave"
+          },
+          "evals": {
+            "title": "Hindamine ja ülevaatus",
+            "body": "Agendid testivad ja hindavad tulemust kindla skaala järgi enne, kui inimene seda näeb: koodi-, kasutajaliidese- ja turvaülevaatusest fotorealismi hindamiseni.",
+            "big": "Hindamine",
+            "small": "Hinnatud enne üleandmist"
+          }
+        }
+      },
+      "services": {
+        "label": "Teenused",
+        "items": {
+          "splats": {
+            "title": "3D ja 4D Gaussian splatid",
+            "line": "Läbikõnnitavad 3D-tuurid, objektide skaneeringud ja liikuvad 4D inimesed fotodest, LiDAR-ist või ühest telefonivideost."
+          },
+          "automation": {
+            "title": "AI-automatiseerimine",
+            "line": "Paberitöö antakse AI-le: aktid, kliendipöördumised ja käsitöö teie tööriistade vahel."
+          },
+          "software": {
+            "title": "Eritarkvara",
+            "line": "Tootmisvalmis veebiplatvormid ja SaaS, ehitatud kiiresti ja kestma."
+          }
+        }
+      }
     },
     "hero": {
       "kicker": "Steven Kristjan Rekand · Thymose asutaja",
-      "sub": "AI-insener ja generalist, kes on 5 aastat tarkvara ehitanud. Töötan otse teiega, esimesest kõnest tootmiseni.",
+      "sub": "Forward deployed engineer ja AI-generalist, 5 aastat kogemust.",
       "secondary": "Vaata töid",
-      "imageLabel": "Päris korter, skännitud läbikõnnitavaks 3D-ks",
-      "replyTitle": "Vastan 1–4 tunni jooksul",
-      "replyBody": "Räägite inimesega, kes seda ehitab."
+      "imageLabel": "Päris korter, skännitud läbikõnnitavaks 3D-ks"
     },
     "stats": {
       "s1": {
@@ -669,7 +832,7 @@
         "thymos": {
           "org": "Thymos",
           "role": "Asutaja",
-          "body": "Tenzo / Shap3D 3D-tuurid kahel turul ja 3D platvorm, kus kliendid loovad ja majutavad oma tuure.",
+          "body": "Tenzo 3D-tuurid kahel turul ja 3D platvorm, kus kliendid loovad ja majutavad oma tuure.",
           "since": "mai 2026"
         },
         "local3dgs": {
@@ -692,22 +855,155 @@
       "sub": "Iga teenus viib tööni, mille olen juba teinud.",
       "more": "Vaata tõestust"
     },
-    "process": {
-      "kicker": "Kuidas ma töötan",
-      "title": "Kolm sammu, ilma üllatusteta"
-    },
     "about": {
       "kicker": "Minust",
-      "title": "Üks inimene esimesest kõnest tootmiseni",
-      "body": "AI-insener ja generalist 5-aastase kogemusega: veebiplatvormid, LLM-agentide töövood ja automatiseerimine, 3D/4D ja GPU-töövood. Kirjutan spetsifikatsioonid ja testid, juhin AI-koodiagente ja vaatan nende töö üle, nii et saate seenior-taseme töö väikese tiimi kiirusega.",
+      "title": "Steven Kristjan Rekand",
+      "role": "Forward deployed engineer ja AI-generalist",
+      "location": {
+        "title": "Asukoht",
+        "place": "Tartu / Tallinn, Eesti",
+        "flag": "Eesti lipp"
+      },
+      "process": {
+        "me": "Generalist, 5 aastat kogemust.",
+        "define": "Defineerime probleemi.",
+        "solve": "Leiame lahenduse.",
+        "chain": {
+          "intake": "Sisend",
+          "spec": "Spetsifikatsioon",
+          "build": "Ehitus",
+          "review": "Ülevaatus",
+          "approve": "Kinnitus"
+        },
+        "outcome": "Tulemus",
+        "value": {
+          "admin": "Vähem paberitööd, rohkem päris tööd",
+          "costs": "Väiksemad kulud",
+          "trust": "Rohkem kliendi usaldust"
+        }
+      },
       "photoAlt": "Steven Kristjan Rekand, Thymose asutaja",
       "linkedin": "LinkedIni profiil"
     },
     "contact": {
       "kicker": "Kontakt",
-      "title": "Öelge, mida on vaja ehitada",
-      "body": "Tasuta 15-minutiline kõne. Saate kohe teada, kas see on tehtav, kui kaua see võtab ja mis see maksab."
+      "title": "Võta ühendust",
+      "start": "Räägime",
+      "steps": {
+        "name": "Mis su nimi on?",
+        "email": "Ja sinu e-post?",
+        "message": "Sinu sõnum"
+      },
+      "placeholders": {
+        "name": "Sinu nimi",
+        "email": "Sinu e-post",
+        "message": "Millega saan aidata?"
+      },
+      "hints": {
+        "enter": "Enter ↵"
+      },
+      "stepOf": "Samm {n}/{total}",
+      "next": "Edasi",
+      "back": "Tagasi",
+      "send": "Saada",
+      "sending": "Saadan…",
+      "retry": "Proovi uuesti",
+      "mic": {
+        "start": "Räägi oma sõnum",
+        "stop": "Lõpeta salvestus",
+        "listening": "Kuulan… lõpetamiseks klõpsa punktil"
+      },
+      "errors": {
+        "name": "Kirjuta oma nimi",
+        "email": "Sisesta korrektne e-posti aadress",
+        "message": "Kirjuta lühike sõnum",
+        "send": "Midagi läks valesti ja sõnum jäi saatmata. Sinu tekst on alles, proovi uuesti."
+      },
+      "sent": {
+        "title": "Sõnum saadetud",
+        "sub": "Vastan sulle peagi."
+      }
     },
-    "footer": "Thymos OÜ · Tallinn / Tartu, Eesti"
+    "footer": "Thymos OÜ · Tartu / Tallinn, Eesti"
+  },
+  "gearPage": {
+    "back": "Tagasi varustuse juurde",
+    "result": "Tulemus",
+    "workstation": {
+      "intro": "Minu oma riistvara Eestis: mis töötab täna ja mis tuleb järgmisena.",
+      "groups": {
+        "now": "Praegu",
+        "coming": "Tulemas"
+      },
+      "notes": {
+        "coming": "Veel ei ole minu oma. Need on järgmised lisandused, mitte varustus, mis mul täna olemas on."
+      },
+      "items": {
+        "rtx5090": "GPU-masin, millel kõik selles nimekirjas jookseb.",
+        "local3dgs": "Gaussian splat'ide treenimine fotodest (gsplat, PyTorch, CUDA).",
+        "trellis": "Üksikute sisustusesemete 3D-mudelid pildist, asset-realism'i jaoks.",
+        "lhm": "Ühe inimese videost animeeritud 3D-avatar: 15-sekundiline klipp umbes 8–12 minutiga.",
+        "portalcam": "Tulemas: käeshoitav LiDAR-skanner ruumide ja hoonete punktipilvede jaoks.",
+        "insta360": "Tulemas: 360° kaamera kiireteks läbikäigusalvestusteks.",
+        "drone": "Tulemas: aerofotod fassaadidest, katustest ja objektidest.",
+        "glasses": "Tulemas: käed-vabad fotod ja häälmärkmed objektil, ülevaatusraportite jaoks."
+      }
+    },
+    "factory": {
+      "intro": "Vabrikud, mida käitan või ehitan.",
+      "items": {
+        "software": "GitHubi issue → intake → spec → ehitus → review → kinnitus.",
+        "experiment": "Hüpotees → plaan → ehitus → värav → pime review → otsus baasi vastu.",
+        "floorplan": "Peaagent juhib toa-agente (floorplan-sc, hf-realism-loop, asset-realism), et korruseplaanist saaks läbikõnnitav 3D-tuur.",
+        "problem": "Üks probleem läbi grill → spec → ehitus → värav → reviewd → otsus."
+      }
+    },
+    "skills": {
+      "intro": "Oma töö jaoks kirjutatud skillid, valdkonna kaupa.",
+      "groups": {
+        "interiors": "3D ja interjöörid",
+        "factories": "Vabrikud",
+        "engineering": "Arendustöö",
+        "personal": "Isiklik töökorraldus",
+        "adapted": "Kohandatud"
+      },
+      "notes": {
+        "adapted": "Kohandatud zazencodes'i projektist software-factory-claude-code-v2 (GPL-3.0)."
+      },
+      "items": {
+        "floorplanSc": "Korruseplaanist Atlase ruumikontekst: Blenderi tuba, üks Higgsfieldi ruudustik toa kohta, Atlase rekonstruktsioon ja täpsusväravad.",
+        "scMaster": "Juhib korruseplaani projekti: loeb seisu, käitab Atlast tuba toa haaval ja käivitab toa-agendid paralleelselt.",
+        "interiorDesign": "Kolm erinevat sisekujundust elutoale; valitud kujundusest saab ehituse spec.",
+        "designTo3d": "Teeb ühest kinnitatud disainifotost Blenderisse 3D-esemed, et iga hilisem vaade sellega klapiks.",
+        "assetRealism": "Kontrollib Blenderi interjööri iga eset ja vahetab kunstliku välimusega esemed tasuta või kohapeal tehtud mudelite vastu.",
+        "hfRealismLoop": "Genereeri, hinda, kirjuta prompt ümber, genereeri uuesti: kuni 3 ringi toa kohta, kuni pildid läbivad.",
+        "photorealCheck": "Hindab AI interjööripilte kindla rubriigiga ja suunab iga vea õigesse parandusse.",
+        "videoToRealitykit": "Ühe inimese videost animeeritud 3D-avatar RealityKiti USDZ-failina.",
+        "katse": "Teeb ebamäärasest probleemist mõõdetava eesmärgi, kontrollid, baasi ja hüpoteesid.",
+        "katsevabrik": "Käitab hüpoteeside järjekorda: plaan, ehitus, värav, pime review ja otsus baasi vastu.",
+        "problemSolve": "Viib ühe probleemi läbi grilli, speci, ehituse, värava, reviewde ja otsuse.",
+        "parallel": "Jagab pika ülesande sõltumatuteks radadeks mitmele taustaagendile.",
+        "sein": "Kohalik projektisein: spec, scrum-kaardid ja mõttekaart, kust agendid tööd võtavad.",
+        "tuum": "Koondab vestluse õppetunnid ühte lühikesse, alati laaditud põhifaili.",
+        "update": "Kiire ülevaade töötavatest agentidest ja seniste võtmenumbritega.",
+        "factory": "Käitab tarkvaravabrikut GitHubi issue'de peal.",
+        "factorySetup": "Seab tarkvaravabriku uues projektis üles."
+      }
+    },
+    "evals": {
+      "intro": "Hindamised, mida teen, igaühest üks päris tulemus.",
+      "items": {
+        "photoreal": "AI interjööripildid hinnatakse 1–5 kuju, pehmete esemete, materjali, valguse, optika ja detailide järgi, lisaks läbib/kukub AI artefaktide ja järjepidevuse kohta; hindab sõltumatu agent.",
+        "scqa": "3D-rekonstruktsiooni võrdlus Blenderi mudeliga: punktide kaugus pinnast (TIHEDUS) ning põranda ja seinte katvus (KATVUS).",
+        "baseline": "Iga katse realismi keskmist võrreldakse BASELINE.json-iga, müravaruga 0,15; tulemus võetakse baasiks või arhiveeritakse.",
+        "review": "Koodi, turvalisuse, UI ja UX review'jad kirjutavad igaüks PASS või CHANGES; seejärel kinnitab approver töö või annab selle inimesele."
+      },
+      "results": {
+        "photoreal": "Korruseplaani korteri demo, sisendi test: EEVEE render + Higgsfield läbis 10 ruutu 13-st, ainult Cyclesi render 0 13-st.",
+        "scqa": "Korruseplaani korteri demo, elutuba: 99,2 % punktidest 5 cm piires (p90 2,1 cm); põranda katvus 72,8 %, seinte 77,3 %.",
+        "baseline": "TRELLIS-mööbel, katse 9: realism 3,56 vs baas 3,56, arhiveeritud.",
+        "review": "Tenzo platvorm, 4 tööd: 30 PASS- ja 4 CHANGES-otsust."
+      }
+    }
   }
 }
