@@ -130,7 +130,7 @@
         },
         "humans": {
           "title": "3D people in batches",
-          "body": "For Drillin I built the pipeline behind Video to 3D person.",
+          "body": "For Drillin I built the pipeline behind Video to 4D person.",
           "point1": "300 3D people from four photos each, in under 23 minutes with no errors: about 4.5 seconds per person.",
           "point2": "A dance from one video put on a new person in about 3 minutes, as a 152,363-splat model.",
           "point3": "Exports to USDZ, which passes ARKit's checks, and to a splat pack for RealityKit."
@@ -220,7 +220,7 @@
     "visit": "Open the site",
     "tenzo": {
       "kicker": "My product",
-      "title": "Tenzo / Shap3D",
+      "title": "Tenzo",
       "line": "3D property tours, live in two markets from one codebase.",
       "problem": "Buyers walk through properties in the browser as 3D tours instead of clicking through 360° photos.",
       "solution": "I built the 3D tour product end to end and launched it in two markets, as Tenzo and Shap3D, from one codebase. One tour is below — walk through it."
@@ -241,7 +241,7 @@
     },
     "avatar": {
       "kicker": "Drillin · 3D & AI",
-      "title": "Video to 3D person",
+      "title": "Video to 4D person",
       "line": "One phone video in, an animated 3D person out.",
       "intro": "For Drillin I built a 4D digital-human pipeline that turns an ordinary video into an animated 3D person who replays the recorded movement, for iOS (RealityKit) and the web. No existing tool did this, so the pipeline combines several research methods. The avatars ship as 4D Gaussian-splat characters in Drillin's iOS augmented-reality app.",
       "motion": {
@@ -268,8 +268,25 @@
       "solution": "From May to August 2026 I built their AI-driven outbound sales system: Google Workspace and DNS (SPF, DKIM, DMARC) for every sending domain, email templates, and LLM agents on the Claude and OpenAI APIs and Instantly that send outbound emails, reply, book meetings and draft quotes. It brought in tens of sales meetings."
     },
     "firesafety": {
+      "article": {
+        "dek": "Inspectors walk the site in smart glasses, take photos and video and dictate their notes. The platform's AI drafts the inspection report against the regulations. The solution is in development.",
+        "how": "The solution is custom software in two parts. On site, the inspector wears smart glasses, takes photos and video of what they see and dictates notes over them. Everything goes straight to a platform that holds the regulations, the standards and the inspector's own data. AI puts the photos, the notes and the matching requirements together into a draft report that the inspector reviews.",
+        "status": "In development",
+        "tags": {
+          "glasses": "Smart glasses"
+        },
+        "inShort": "In short",
+        "short1": "Inspectors walk the site with smart glasses on and both hands free.",
+        "short2": "Photos, video and dictated notes go straight to the platform.",
+        "short3": "AI ties each finding to the right regulation and drafts the report.",
+        "short4": "The inspector reviews, edits and approves every report.",
+        "site": "On site, in smart glasses",
+        "office": "In the office, on the platform",
+        "stands": "Where it stands",
+        "standsBody": "The solution is planned and in development. It is not a finished product yet, so there are no results or numbers to report here. The inspector stays in charge: AI writes the draft, a person approves the report."
+      },
       "kicker": "Custom software · AI automation",
-      "title": "AI fire-safety reports",
+      "title": "Automated reports for inspectors",
       "line": "Walk the site in Meta smart glasses, take photos, talk, and AI writes the inspection report.",
       "problem": "A fire-safety expert inspects buildings and writes an official report after every visit. Each finding has to be tied to the right fire-safety regulation or standard.",
       "solution": "Custom software in two parts. On site, the expert wears Meta smart glasses, takes photos and videos of what they see and dictates notes over them. Everything goes straight to a platform that holds the fire-safety regulations, standards and the expert's own data. AI puts the photos, the dictation and the matching requirements together into a draft report the expert reviews.",
@@ -619,15 +636,161 @@
       "now": "Now",
       "services": "Services",
       "about": "About",
-      "cta": "Book a free call"
+      "contact": "Contact"
+    },
+    "paper": {
+      "search": "Search Thymos",
+      "searchKey": "Press /",
+      "noResults": "No stories match your search.",
+      "menu": "Menu",
+      "closeMenu": "Close menu",
+      "byline": "Steven Kristjan Rekand",
+      "threeD": "3D",
+      "trending": "Trending",
+      "aboutLabel": "About Thymos",
+      "theme": "Dark mode",
+      "role": "Forward deployed engineer & AI generalist",
+      "tagsLabel": "Tags",
+      "featured": "Featured",
+      "writtenBy": "Written by",
+      "moreFrom": "More from",
+      "viewAll": "View all",
+      "startHere": "New to Thymos? Start here",
+      "cat": {
+        "property": "3D property tours",
+        "offplan": "Off-plan sales visualisation",
+        "capture": "Reality capture",
+        "humans": "4D digital humans",
+        "inspection": "AI inspection reports",
+        "outbound": "AI outbound",
+        "software": "Custom software"
+      },
+      "label": {
+        "threeD": "3D & 4D",
+        "ai": "AI automation",
+        "software": "Custom software"
+      },
+      "date": {
+        "drillin": "May–Aug 2026",
+        "earlier": "2022–2023"
+      },
+      "lead": {
+        "title": "Buyers Walk Their Apartment Before It Is Built",
+        "dek": "A 3D district explorer covering 150 buildings lets buyers walk through an apartment before it exists."
+      },
+      "story": {
+        "tenzo": {
+          "title": "Tenzo",
+          "dek": "3D property tours, live in two markets from one codebase."
+        },
+        "platform": {
+          "title": "3D Platform",
+          "dek": "Clients generate and host their own 3D tours. Idea to production in 2 weeks."
+        },
+        "district": {
+          "title": "3D district explorer",
+          "dek": "A 150-building district. Buyers pick an apartment and walk through it before it's built."
+        },
+        "photos": {
+          "title": "56 photos to 3D",
+          "dek": "56 ordinary phone photos in, a walkable 3D apartment out."
+        },
+        "reality": {
+          "title": "Reality capture",
+          "dek": "Photos and LiDAR scans in, walkable 3D out."
+        },
+        "capture": {
+          "title": "LiDAR + drone capture",
+          "dek": "I work with PortalCam LiDAR and DJI drones: point clouds and photoreal 3D out."
+        },
+        "local3dgs": {
+          "title": "Local3DGS",
+          "dek": "Gaussian splats processed in-house on our own GPU, about €5 saved per tour."
+        },
+        "avatar": {
+          "title": "Video to 4D person",
+          "dek": "One phone video in, an animated 3D person out."
+        },
+        "drillin": {
+          "title": "Drillin",
+          "dek": "An AI outbound sales system that brought in tens of sales meetings."
+        },
+        "firesafety": {
+          "title": "Automated reports for inspectors",
+          "dek": "Walk the site in smart glasses, take photos, talk, and AI writes the inspection report."
+        },
+        "lawfirm": {
+          "title": "UGS",
+          "dek": "Five event sites and a blockchain backup system."
+        },
+        "webexpert": {
+          "title": "Web Expert",
+          "dek": "Product & AI engineer on a new AI SaaS."
+        },
+        "earlier": {
+          "title": "Earlier work",
+          "dek": "A digital-code store built end to end, and frontend work in Germany."
+        }
+      },
+      "tools": "Tools",
+      "credit": {
+        "drillin": "Drillin project"
+      },
+      "tile": {
+        "buildings": "buildings"
+      },
+      "gear": {
+        "label": "Gear",
+        "items": {
+          "workstation": {
+            "title": "Local workstation",
+            "body": "My own hardware in Estonia, where your scans and models are processed, starting with an NVIDIA RTX 5090.",
+            "big": "Local",
+            "small": "RTX 5090 · and growing"
+          },
+          "factory": {
+            "title": "AI factory",
+            "body": "Multi-agent pipelines where Claude agents take a job from request to spec, build, review and approval.",
+            "big": "Agents",
+            "small": "Request to approval"
+          },
+          "skills": {
+            "title": "Claude skills",
+            "body": "A library of reusable skills that agents load to do a task the same way every time, from 3D interiors and photoreal review to code review and research.",
+            "big": "Skills",
+            "small": "Reusable agent know-how"
+          },
+          "evals": {
+            "title": "Evals & review",
+            "body": "Agents test and score the output against a rubric before a person sees it, from code, UI and security review to photorealism scoring.",
+            "big": "Evals",
+            "small": "Scored before you see it"
+          }
+        }
+      },
+      "services": {
+        "label": "Services",
+        "items": {
+          "splats": {
+            "title": "3D & 4D Gaussian splats",
+            "line": "Walkable 3D tours, site scans and moving 4D people, from photos, LiDAR or one phone video."
+          },
+          "automation": {
+            "title": "AI automation",
+            "line": "Admin work handed to AI: reports, outreach and the busywork between your tools."
+          },
+          "software": {
+            "title": "Custom software",
+            "line": "Production web platforms and SaaS, built fast and built to last."
+          }
+        }
+      }
     },
     "hero": {
       "kicker": "Steven Kristjan Rekand · Founder of Thymos",
-      "sub": "AI engineer and generalist with 5 years of building software. I work directly with you, from the first call to production.",
+      "sub": "Forward deployed engineer and AI generalist with 5 years of experience.",
       "secondary": "See my work",
-      "imageLabel": "A real apartment, scanned into walkable 3D",
-      "replyTitle": "Replies within 1–4 hours",
-      "replyBody": "You talk to the person who builds it."
+      "imageLabel": "A real apartment, scanned into walkable 3D"
     },
     "stats": {
       "s1": {
@@ -669,7 +832,7 @@
         "thymos": {
           "org": "Thymos",
           "role": "Founder",
-          "body": "Tenzo / Shap3D 3D tours in two markets, and the 3D Platform where clients generate and host their own tours.",
+          "body": "Tenzo 3D tours in two markets, and the 3D Platform where clients generate and host their own tours.",
           "since": "May 2026"
         },
         "local3dgs": {
@@ -692,22 +855,155 @@
       "sub": "Each one links to work I've already done.",
       "more": "See the proof"
     },
-    "process": {
-      "kicker": "How I work",
-      "title": "Three steps, no surprises"
-    },
     "about": {
       "kicker": "About",
-      "title": "One person, from the first call to production",
-      "body": "AI engineer and generalist with 5 years of experience: web platforms, LLM agent workflows and automations, 3D/4D and GPU pipelines. I write the specs and tests, direct AI coding agents and review their output, so you get senior work at the speed of a small team.",
+      "title": "Steven Kristjan Rekand",
+      "role": "Forward deployed engineer & AI generalist",
+      "location": {
+        "title": "Location",
+        "place": "Tartu / Tallinn, Estonia",
+        "flag": "Flag of Estonia"
+      },
+      "process": {
+        "me": "Generalist with 5 years of experience.",
+        "define": "Let's define the problem.",
+        "solve": "Let's find the solution.",
+        "chain": {
+          "intake": "Intake",
+          "spec": "Spec",
+          "build": "Build",
+          "review": "Review",
+          "approve": "Approve"
+        },
+        "outcome": "Outcome",
+        "value": {
+          "admin": "Less admin, more real work",
+          "costs": "Lower costs",
+          "trust": "More customer trust"
+        }
+      },
       "photoAlt": "Steven Kristjan Rekand, founder of Thymos",
       "linkedin": "LinkedIn profile"
     },
     "contact": {
       "kicker": "Contact",
-      "title": "Tell me what you need built",
-      "body": "A free 15-minute call. You'll know right away if it can be done, how long it takes and what it costs."
+      "title": "Get in touch",
+      "start": "Let's talk",
+      "steps": {
+        "name": "What's your name?",
+        "email": "And your email?",
+        "message": "Your message"
+      },
+      "placeholders": {
+        "name": "Your name",
+        "email": "Your email",
+        "message": "What can I help you with?"
+      },
+      "hints": {
+        "enter": "Enter ↵"
+      },
+      "stepOf": "Step {n} of {total}",
+      "next": "Next",
+      "back": "Back",
+      "send": "Send",
+      "sending": "Sending…",
+      "retry": "Try again",
+      "mic": {
+        "start": "Speak your message",
+        "stop": "Stop recording",
+        "listening": "Listening… click the dot to stop"
+      },
+      "errors": {
+        "name": "Tell me your name",
+        "email": "Enter a valid email address",
+        "message": "Write a short message",
+        "send": "Something went wrong and the message wasn't sent. Your text is still here, so try again."
+      },
+      "sent": {
+        "title": "Message sent",
+        "sub": "I'll get back to you soon."
+      }
     },
-    "footer": "Thymos OÜ · Tallinn / Tartu, Estonia"
+    "footer": "Thymos OÜ · Tartu / Tallinn, Estonia"
+  },
+  "gearPage": {
+    "back": "Back to Gear",
+    "result": "Result",
+    "workstation": {
+      "intro": "My own hardware in Estonia: what I run today, and what comes next.",
+      "groups": {
+        "now": "Now",
+        "coming": "Coming"
+      },
+      "notes": {
+        "coming": "Not owned yet. These are the next additions, not gear I have today."
+      },
+      "items": {
+        "rtx5090": "The GPU machine everything in this list runs on.",
+        "local3dgs": "Gaussian splat training from photos, with gsplat, PyTorch and CUDA.",
+        "trellis": "Image-to-3D models of single interior objects, used by asset-realism.",
+        "lhm": "Video of one person to an animated 3D avatar: about 8–12 minutes for a 15-second clip.",
+        "portalcam": "Coming: a handheld LiDAR scanner for point clouds of rooms and buildings.",
+        "insta360": "Coming: a 360° camera for quick walkthrough captures.",
+        "drone": "Coming: aerial photos of facades, roofs and sites.",
+        "glasses": "Coming: hands-free photos and voice notes on site, for inspection reports."
+      }
+    },
+    "factory": {
+      "intro": "The factories I run or am building.",
+      "items": {
+        "software": "GitHub issue → intake → spec → build → review → approve.",
+        "experiment": "Hypothesis → plan → build → gate → blind review → decision against the baseline.",
+        "floorplan": "A master agent runs room agents (floorplan-sc, hf-realism-loop, asset-realism) to turn a floor plan into a walkable 3D tour.",
+        "problem": "One problem through grill → spec → build → gate → reviews → decision."
+      }
+    },
+    "skills": {
+      "intro": "Skills I wrote for my own work, by area.",
+      "groups": {
+        "interiors": "3D & interiors",
+        "factories": "Factories",
+        "engineering": "Engineering workflow",
+        "personal": "Personal ops",
+        "adapted": "Adapted"
+      },
+      "notes": {
+        "adapted": "Adapted from zazencodes' software-factory-claude-code-v2 (GPL-3.0)."
+      },
+      "items": {
+        "floorplanSc": "Floor plan to an Atlas spatial context: Blender room, one Higgsfield grid per room, Atlas reconstruction and accuracy gates.",
+        "scMaster": "Runs a floor-plan project as master: reads the state, runs Atlas room by room and starts room agents in parallel.",
+        "interiorDesign": "Three different interior designs for a living room; the picked one becomes a build spec.",
+        "designTo3d": "Turns one approved design photo into 3D objects in Blender, so every later view matches it.",
+        "assetRealism": "Checks every object in a Blender interior and replaces fake-looking ones with free or locally generated models.",
+        "hfRealismLoop": "Generate, score, rewrite the prompt, regenerate: up to 3 rounds per room until the images pass.",
+        "photorealCheck": "Scores AI interior photos on a fixed rubric and routes each defect to its fix.",
+        "videoToRealitykit": "Video of one person to an animated 3D avatar exported as a RealityKit USDZ.",
+        "katse": "Turns a vague problem into a measurable target, checks, baseline and hypotheses.",
+        "katsevabrik": "Runs the hypothesis queue: plan, build, gate, blind review and a decision against the baseline.",
+        "problemSolve": "Takes one problem through grill, spec, build, gate, reviews and decision.",
+        "parallel": "Splits a long task into independent lanes for several background agents.",
+        "sein": "A local project wall: spec, scrum cards and a mind map that agents take work from.",
+        "tuum": "Distils the lessons of a chat into one short core file that is always loaded.",
+        "update": "Quick status of running agents and the key numbers so far.",
+        "factory": "Runs the software factory on GitHub issues.",
+        "factorySetup": "Sets up the software factory in a new project."
+      }
+    },
+    "evals": {
+      "intro": "The evaluations I run, with a real result from each.",
+      "items": {
+        "photoreal": "AI interior photos scored 1–5 on shape, soft goods, material, light, optics and detail, plus pass/fail for AI artefacts and consistency, by an independent reviewer agent.",
+        "scqa": "A 3D reconstruction measured against the Blender model: point distance from the surface (TIHEDUS) and floor and wall coverage (KATVUS).",
+        "baseline": "Each experiment's realism mean is compared with BASELINE.json, with a noise margin of 0.15; the result is kept or archived.",
+        "review": "Code, security, UI and UX reviewers each write PASS or CHANGES; an approver then approves or hands the job to a person."
+      },
+      "results": {
+        "photoreal": "Floor-plan apartment demo, input test: EEVEE render + Higgsfield passed 10 of 13 tiles, a Cycles render alone 0 of 13.",
+        "scqa": "Floor-plan apartment demo, living room: 99.2 % of points within 5 cm (p90 2.1 cm); floor coverage 72.8 %, wall 77.3 %.",
+        "baseline": "TRELLIS furniture, experiment 9: realism 3.56 vs baseline 3.56, archived.",
+        "review": "Tenzo platform, 4 jobs: 30 PASS and 4 CHANGES verdicts."
+      }
+    }
   }
 }
