@@ -1,15 +1,26 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import Link from "next/link";
 
 import { useLocale } from "@/components/LocaleProvider";
 
+import PaperFrame from "../../new/PaperFrame";
+import { CardStory, Label, Portrait, SideStory, SmallStory } from "../../new/StoryParts";
+import { SERVICES, serviceHref, serviceTitle, type StoryId } from "../../new/stories";
+import paper from "../../new/page.module.scss";
 import styles from "./FireSafety.module.scss";
 
+// /work/firesafety as an article in the /new editorial style.
+
+const SHORT = ["short1", "short2", "short3", "short4"] as const;
 const GLASSES_POINTS = 4;
 const PLATFORM_POINTS = 5;
 const FINDINGS = [1, 2, 3] as const;
-const WAVE = [0.4, 0.8, 0.55, 1, 0.7, 0.35, 0.9, 0.5, 0.75, 0.45] as const;
+const TAGS = ["work.firesafety.article.tags.glasses", "home2.paper.cat.inspection", "home2.paper.cat.software"];
+
+const FEATURED: StoryId[] = ["tenzo", "avatar", "drillin"];
+const TRENDING: StoryId[] = ["platform", "webexpert", "district"];
+const MORE: StoryId[] = ["avatar", "platform", "lawfirm"];
 
 function Glasses() {
   return (
@@ -31,90 +42,188 @@ function Glasses() {
   );
 }
 
-export default function FireSafety() {
+/** Hero visual: the glasses on site, plus the platform drafting the report. */
+function Hero() {
   const { t } = useLocale();
 
   return (
-    <div className={styles.wrap}>
-      <section className={styles.split} aria-label={t("work.firesafety.title")}>
-        <figure className={`${styles.stage} ${styles.stageDark}`}>
-          <span className={styles.corners} aria-hidden="true" />
-          <span className={styles.rec}>REC</span>
-          <Glasses />
-          <div className={styles.dictation}>
-            <span className={styles.mic} aria-hidden="true" />
-            <span className={styles.dictationText}>{t("work.firesafety.mock.note")}</span>
-            <span className={styles.wave} aria-hidden="true">
-              {WAVE.map((h, i) => (
-                <i key={i} style={{ "--h": h, "--i": i } as CSSProperties} />
-              ))}
-            </span>
+    <figure className={styles.hero}>
+      <div className={styles.stage}>
+        <span className={styles.rec}>REC</span>
+        <Glasses />
+        <div className={styles.dictation}>
+          <span className={styles.mic} aria-hidden="true" />
+          <span>{t("work.firesafety.mock.note")}</span>
+        </div>
+        <span className={styles.stageLabel}>{t("work.firesafety.glasses.label")}</span>
+      </div>
+
+      <span className={styles.plus} aria-hidden="true">
+        +
+      </span>
+
+      <div className={styles.stage}>
+        <div className={styles.app}>
+          <div className={styles.appBar}>
+            <span className={styles.appTitle}>{t("work.firesafety.mock.report")}</span>
+            <span className={styles.badge}>{t("work.firesafety.mock.draft")}</span>
           </div>
-          <figcaption className={styles.stageLabel}>
-            <span>{t("work.firesafety.glasses.label")}</span>
-            <strong>{t("work.firesafety.glasses.title")}</strong>
-          </figcaption>
-        </figure>
+          {FINDINGS.map((n) => (
+            <div key={n} className={styles.finding}>
+              <span className={styles.findingThumb} aria-hidden="true" />
+              <div className={styles.findingText}>
+                <strong>
+                  {t("work.firesafety.mock.finding")} {n}
+                </strong>
+                <span className={styles.line} />
+                <span className={`${styles.line} ${styles.lineShort}`} />
+                <span className={styles.chip}>{t("work.firesafety.mock.rule")} §</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <span className={styles.stageLabel}>{t("work.firesafety.platform.label")}</span>
+      </div>
+    </figure>
+  );
+}
 
-        <span className={styles.plus} aria-hidden="true">
-          +
-        </span>
+export default function FireSafety() {
+  const { t } = useLocale();
+  const a = (key: string) => t(`work.firesafety.article.${key}`);
 
-        <figure className={`${styles.stage} ${styles.stageLight}`}>
-          <div className={styles.app}>
-            <div className={styles.appBar}>
-              <span className={styles.dots} aria-hidden="true">
-                <i />
-                <i />
-                <i />
+  return (
+    <PaperFrame base="/new">
+      <main className={styles.main}>
+        <header className={styles.head}>
+          <span className={`${paper.cat} ${paper.catAccent}`}>{t("home2.paper.cat.inspection")}</span>
+          <h1 className={styles.title}>{t("work.firesafety.title")}</h1>
+          <p className={styles.dek}>{a("dek")}</p>
+          <div className={styles.meta}>
+            <span className={styles.author}>
+              <Portrait alt="" sizes="36px" className={styles.avatar} />
+              <span>
+                <span className={styles.authorName}>{t("home2.paper.byline")}</span>
+                <span className={styles.authorRole}>{t("home2.paper.role")}</span>
               </span>
-              <span className={styles.appTitle}>{t("work.firesafety.mock.report")}</span>
-              <span className={styles.badge}>{t("work.firesafety.mock.draft")}</span>
-            </div>
-            <div className={styles.appBody}>
-              {FINDINGS.map((n) => (
-                <div key={n} className={styles.finding} style={{ "--n": n } as CSSProperties}>
-                  <span className={styles.thumb} aria-hidden="true" />
-                  <div className={styles.findingText}>
-                    <strong>
-                      {t("work.firesafety.mock.finding")} {n}
-                    </strong>
-                    <span className={styles.line} />
-                    <span className={`${styles.line} ${styles.lineShort}`} />
-                    <span className={styles.chip}>
-                      {t("work.firesafety.mock.rule")} §
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
+            </span>
+            <span className={styles.status}>{a("status")}</span>
           </div>
-          <figcaption className={styles.stageLabel}>
-            <span>{t("work.firesafety.platform.label")}</span>
-            <strong>{t("work.firesafety.platform.title")}</strong>
-          </figcaption>
-        </figure>
-      </section>
+          <div className={styles.tags}>
+            <span className={paper.label}>{t("home2.paper.tagsLabel")}</span>
+            <ul>
+              {TAGS.map((key) => (
+                <li key={key}>{t(key)}</li>
+              ))}
+            </ul>
+          </div>
+        </header>
 
-      <section className={styles.details}>
-        <div className={styles.detail}>
-          <h2 className={styles.detailTitle}>{t("work.firesafety.glasses.title")}</h2>
-          <ul className={styles.points}>
-            {Array.from({ length: GLASSES_POINTS }, (_, i) => (
-              <li key={i}>{t(`work.firesafety.glasses.point${i + 1}`)}</li>
+        <Hero />
+
+        <div className={styles.columns}>
+          <article className={styles.body}>
+            <aside className={styles.short} aria-labelledby="article-short">
+              <h2 id="article-short" className={paper.label}>
+                {a("inShort")}
+              </h2>
+              <ul>
+                {SHORT.map((key) => (
+                  <li key={key}>{a(key)}</li>
+                ))}
+              </ul>
+            </aside>
+
+            <p>{t("work.firesafety.problem")}</p>
+            <p>{a("how")}</p>
+
+            <h2>{a("site")}</h2>
+            <ul className={styles.points}>
+              {Array.from({ length: GLASSES_POINTS }, (_, i) => (
+                <li key={i}>{t(`work.firesafety.glasses.point${i + 1}`)}</li>
+              ))}
+            </ul>
+
+            <h2>{a("office")}</h2>
+            <ul className={styles.points}>
+              {Array.from({ length: PLATFORM_POINTS }, (_, i) => (
+                <li key={i}>{t(`work.firesafety.platform.point${i + 1}`)}</li>
+              ))}
+            </ul>
+
+            <h2>{a("stands")}</h2>
+            <p>{a("standsBody")}</p>
+
+            <div className={styles.cta}>
+              <span className={styles.ctaTitle}>{t("work.ctaTitle")}</span>
+              <Link href="/new#contact" className={paper.accent}>
+                {t("home2.contact.start")}
+              </Link>
+            </div>
+          </article>
+
+          <aside className={styles.sidebar}>
+            <Label>{t("home2.paper.featured")}</Label>
+            <ul className={paper.side}>
+              {FEATURED.map((id) => (
+                <li key={id}>
+                  <SideStory id={id} t={t} />
+                </li>
+              ))}
+            </ul>
+            <div className={styles.sideBlock}>
+              <Label>{t("home2.paper.trending")}</Label>
+              <ul className={styles.trending}>
+                {TRENDING.map((id) => (
+                  <li key={id}>
+                    <SmallStory id={id} t={t} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        </div>
+
+        <section className={styles.writer} aria-label={t("home2.paper.writtenBy")}>
+          <Portrait alt="" sizes="48px" className={styles.writerAvatar} />
+          <span>
+            <span className={styles.authorName}>
+              {t("home2.paper.writtenBy")} {t("home2.paper.byline")}
+            </span>
+            <span className={styles.authorRole}>{t("home2.paper.role")}</span>
+          </span>
+        </section>
+
+        <section className={styles.more} aria-labelledby="article-more">
+          <div className={styles.moreHead}>
+            <Label id="article-more">{`${t("home2.paper.moreFrom")} ${t("home2.paper.byline")}`}</Label>
+            <Link href="/new#services" className={styles.viewAll}>
+              {t("home2.paper.viewAll")}
+            </Link>
+          </div>
+          <ul className={styles.moreList}>
+            {MORE.map((id) => (
+              <li key={id}>
+                <CardStory id={id} t={t} />
+              </li>
             ))}
           </ul>
-        </div>
-        <span className={styles.detailGap} aria-hidden="true" />
-        <div className={styles.detail}>
-          <h2 className={styles.detailTitle}>{t("work.firesafety.platform.title")}</h2>
-          <ul className={styles.points}>
-            {Array.from({ length: PLATFORM_POINTS }, (_, i) => (
-              <li key={i}>{t(`work.firesafety.platform.point${i + 1}`)}</li>
+        </section>
+
+        <section className={styles.start} aria-labelledby="article-start">
+          <h2 id="article-start" className={paper.label}>
+            {t("home2.paper.startHere")}
+          </h2>
+          <p>{t("home2.hero.sub")}</p>
+          <ul>
+            {SERVICES.map((id) => (
+              <li key={id}>
+                <Link href={serviceHref("/new", id)}>{t(serviceTitle(id))}</Link>
+              </li>
             ))}
           </ul>
-        </div>
-      </section>
-    </div>
+        </section>
+      </main>
+    </PaperFrame>
   );
 }
