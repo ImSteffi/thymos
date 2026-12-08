@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 
 import { useLocale } from "@/components/LocaleProvider";
 
@@ -220,7 +220,10 @@ export default function NewHome() {
         {/* Gear */}
         <section id="gear" className={styles.block} aria-labelledby="new-gear">
           <Label id="new-gear">{t("home2.paper.gear.label")}</Label>
-          <ul className={styles.gear}>
+          <ul
+            className={styles.gear}
+            style={{ "--tile-chars": Math.max(...GEAR.map((id) => t(`home2.paper.gear.items.${id}.big`).length)) } as CSSProperties}
+          >
             {GEAR.map((id) => (
               <GearItem key={id} id={id} t={t} />
             ))}

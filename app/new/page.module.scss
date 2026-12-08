@@ -665,7 +665,22 @@
 
 .smallThumb {
   @extend %thumb;
+  container-type: inline-size;
   aspect-ratio: 102 / 63;
+
+  // The typographic tile shrunk to the thumbnail, so "150 buildings" fits whole.
+  .typeTile {
+    gap: 0.2rem;
+    padding: 0.5rem 0.625rem;
+  }
+
+  .typeBig {
+    font-size: 30cqi;
+  }
+
+  .typeSmall {
+    font-size: 0.5625rem;
+  }
 }
 
 // Trending on /new: the icon or logo alone, no tile, 4rem square on the right.
@@ -813,10 +828,15 @@
   padding: 1rem 0;
   overflow: hidden; // keeps the drawing inside the item
 
+  // A paper-coloured halo round the letters, so strokes stop short of the text they run under.
   .offerName,
   .offerLine {
     position: relative;
     z-index: 1;
+    text-shadow:
+      0 0 2px $paper,
+      0 0 4px $paper,
+      0 0 8px $paper;
   }
 
   &:hover .offerName {
@@ -831,9 +851,9 @@
   outline-offset: 4px;
 }
 
-// The row's drawing, always shown big and bare behind the text: anchored right, vertically centred,
-// 45% of the item's width, so about the title-to-divider height. Its strokes are
-// faded by a mask so text over them stays readable; on hover or focus a brighter band of the mask
+// The row's drawing, always shown big and bare behind the text (Steven's choice): anchored right,
+// vertically centred, 45% of the item's width, so about the title-to-divider height. Its strokes are
+// faded by a mask and the text has a halo so it stays readable; on hover or focus a brighter band of the mask
 // sweeps across once, a glint on the strokes only.
 .serviceArt {
   position: absolute;
@@ -859,9 +879,9 @@
     height: 100%;
   }
 
-  // Under the mask's 0.5: ink lines at 0.35, the orange accents at 0.5.
+  // Under the mask's 0.5: ink lines at 0.25, the orange accents at 0.5.
   [stroke="currentColor"] {
-    stroke-opacity: 0.7;
+    stroke-opacity: 0.5;
   }
 }
 
@@ -950,6 +970,7 @@
 
 .gearThumb {
   display: block;
+  container-type: inline-size;
   aspect-ratio: 1;
   overflow: hidden;
 
@@ -957,9 +978,10 @@
     padding: 1rem;
   }
 
+  // Sized to the tile and the row's longest label (`--tile-chars`), so every label stays on one line.
   .typeBig {
-    font-size: clamp(1.6rem, 2.4vw, 2.6rem);
-    overflow-wrap: anywhere;
+    font-size: min(2.6rem, calc((100cqi - 2rem) / (0.6 * var(--tile-chars, 6))));
+    white-space: nowrap;
   }
 
   .typeSmall {
@@ -1291,9 +1313,9 @@ $arrow-back: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 // Footer
 
 .footer {
-  max-width: 75rem;
-  margin: 0 auto;
-  padding: 3.75rem $gutter-sm 2.5rem;
+  @include container;
+  padding-top: 3.75rem;
+  padding-bottom: 2.5rem;
 }
 
 .footerTop {
@@ -1419,7 +1441,8 @@ $arrow-back: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 // Phone: menu button, image above the lead text, one column.
 
 @media (max-width: 809px) {
-  .main {
+  .main,
+  .footer {
     padding-left: $gutter-sm;
     padding-right: $gutter-sm;
   }
