@@ -1,0 +1,28 @@
+{
+  "hero": {
+    "b": {
+      "parts": [
+        { "text": "Programming solutions are " },
+        { "text": "faster", "emphasis": true },
+        { "text": " and " },
+        { "text": "easier", "emphasis": true },
+        { "text": " than ever before" }
+      ]
+    },
+    "a": {
+      "title": [ 
+        {"text": "Hire a"}, 
+        {"text": "Thymos", "emphasis": true}, 
+        {"text": "digital professional"}
+      ],
+      "items": [
+        { "prefix": "for", "title": "Website" },
+        { "prefix": "for", "title": "Desktop" },
+        { "prefix": "for", "title": "Custom Problem" }
+      ]
+    }
+  },
+  "footer": {
+    "cta": "Book a free call"
+  }
+}

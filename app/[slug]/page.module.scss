@@ -1,0 +1,21 @@
+@use "../tokens" as *;
+
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 2rem;
+  background: $paper;
+  color: $ink;
+}
+
+.title {
+  margin: 0;
+  max-width: 40rem;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-align: center;
+}

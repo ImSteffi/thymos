@@ -1,0 +1,35 @@
+name: leak guard
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Scans the commits of the push or PR with .gitleaks.toml
+      # (default rules + emails, phone numbers, client names).
+      - name: gitleaks (commits)
+        run: |
+          docker run --rm -v "$PWD:/repo" -w /repo zricethezav/gitleaks:v8.30.1 \
+            git /repo --config /repo/.gitleaks.toml --no-banner --redact \
+            --log-opts="${{ github.event_name == 'pull_request' && format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha) || format('-1 {0}', github.sha) }}"
+
+      # Full check of the files as they are now (also svg text and file names,
+      # which gitleaks skips by default).
+      # Private word list comes from the LEAK_WORDS secret (newline-separated).
+      # Without the secret the word check is skipped.
+      - name: leak check (working tree)
+        env:
+          LEAK_WORDS: ${{ secrets.LEAK_WORDS }}
+        run: |
+          printf '%s\n' "$LEAK_WORDS" > "$RUNNER_TEMP/leak-words.txt"
+          LEAK_WORDS_FILE="$RUNNER_TEMP/leak-words.txt" bash scripts/leak-check.sh

@@ -1,0 +1,12 @@
+#joystickBase,
+#controlsWrap,
+#timelineContainer {
+  display: none !important;
+}
+
+html,
+body,
+canvas {
+  touch-action: none !important;
+  overscroll-behavior: none;
+}

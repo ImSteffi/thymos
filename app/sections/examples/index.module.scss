@@ -1,0 +1,183 @@
+@use "../../tokens" as *;
+
+.examples {
+  box-sizing: border-box;
+  height: 100svh;
+  padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1.5rem, 5vw, 4rem);
+  background: $paper;
+  color: $ink;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.1rem);
+  height: 100%;
+  min-height: 0;
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 0;
+  padding: clamp(1.25rem, 2vw, 1.9rem);
+  border: 1px solid $sand;
+  border-radius: $radius;
+  background: $card;
+  overflow: hidden;
+}
+
+.lead {
+  grid-column: 1 / 3;
+  grid-row: 1 / 3;
+  background: $ink;
+  border-color: $ink;
+  color: $white;
+
+  .kicker {
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+.kicker {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: $mute;
+}
+
+
+.leadText {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.9rem, 1.6vw, 1.4rem);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.9rem);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.emphasis {
+  color: #5fb4ff;
+}
+
+.sub {
+  margin: 0;
+  max-width: 34rem;
+  font-size: clamp(0.98rem, 1.2vw, 1.12rem);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.link {
+  align-self: flex-start;
+  padding: 0.85rem 1.4rem;
+  border-radius: $radius-sm;
+  background: $white;
+  color: $ink;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 160ms ease,
+    transform 160ms ease;
+
+  &:hover {
+    background: #dcecff;
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $white;
+    outline-offset: 3px;
+  }
+}
+
+.card {
+  transition: border-color 160ms ease;
+
+  &:hover {
+    border-color: $blue;
+  }
+}
+
+.swap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.before {
+  margin: 0;
+  font-size: clamp(0.9rem, 1.05vw, 1rem);
+  line-height: 1.3;
+  color: $mute;
+
+  s {
+    text-decoration-color: $error;
+    text-decoration-thickness: 2px;
+  }
+}
+
+.after {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.3rem, 2vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: $ink;
+}
+
+.how {
+  margin: 0;
+  font-size: clamp(0.88rem, 1vw, 0.98rem);
+  line-height: 1.4;
+  color: $mute;
+}
+
+@media (max-width: 860px) {
+  .examples {
+    height: auto;
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+  }
+
+  .bento {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+
+  .lead {
+    gap: 2rem;
+  }
+
+  .title {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .card {
+    transition: none;
+  }
+
+  .link:hover {
+    transform: none;
+  }
+}

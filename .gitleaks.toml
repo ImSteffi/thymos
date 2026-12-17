@@ -1,0 +1,38 @@
+# Leak guard for the public thymos repo.
+# Public repo = code + README + sample data only. Client material lives elsewhere (private).
+# Default gitleaks rules (API keys, tokens, private keys) plus the custom rules below.
+
+title = "thymos leak guard"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Generated files and the guard itself"
+paths = [
+  '''(^|/)package-lock\.json$''',
+  '''(^|/)\.gitleaks\.toml$''',
+]
+
+[[rules]]
+id = "email-address"
+description = "Email address other than the public hello@thymos.ee"
+regex = '''[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}'''
+keywords = ["@"]
+
+  [[rules.allowlists]]
+  description = "Public contact address and the Resend default sender"
+  regexTarget = "match"
+  regexes = [
+    '''^hello@thymos\.ee$''',
+    '''^onboarding@resend\.dev$''',
+  ]
+
+[[rules]]
+id = "phone-number"
+description = "Phone number in international format (+372 5555 5555, 00372...)"
+regex = '''(?:^|[\s"'(:>=])((?:\+|00)[1-9]\d{0,2}[ .-]?\(?\d{1,4}\)?(?:[ .-]?\d{2,4}){2,4})(?:$|[\s"'),.<;])'''
+secretGroup = 1
+
+# Client names are checked by scripts/leak-check.sh from a private word list
+# (LEAK_WORDS_FILE locally, the LEAK_WORDS secret in CI), never stored here.
